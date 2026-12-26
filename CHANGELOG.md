@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Replaced the template icon with the official Konfiwear shirt mark in Claude Code and the Claude upload package.
+- Added a release check for the approved icon. Skills, permissions and connection settings are unchanged.
+
 ## 1.0.1
 
 - Licensed the plugin, skills, examples and documentation under Apache 2.0 and added the license identifier to the Claude manifest.

@@ -106,7 +106,13 @@ files.update(legal)
 files.update({p.relative_to(ROOT).as_posix(): read(p) for p in skills})
 out = ROOT / "dist/konfiwear-claude.zip"
 out.parent.mkdir(exist_ok=True)
-files[".claude-plugin/icon.png"] = (ROOT / ".claude-plugin/icon.png").read_bytes()
+icon_path = ".claude-plugin/icon.png"
+icon = (ROOT / icon_path).read_bytes()
+# Approved Konfiwear shirt mark from the brand kit, independent of site favicons.
+require(hashlib.sha256(icon).hexdigest() ==
+        "3aeb59e47728fcafd32fabe4fb878ea760d23f2b441639f16f2a3cbc70e88284",
+        "Check the Konfiwear icon against the approved brand artwork")
+files[icon_path] = icon
 with ZipFile(out, "w") as archive:
     for name, contents in files.items():
         entry = ZipInfo(name)
@@ -114,6 +120,7 @@ with ZipFile(out, "w") as archive:
         entry.external_attr = 0o100644 << 16
         archive.writestr(entry, contents, compress_type=ZIP_DEFLATED)
 with ZipFile(out) as archive:
+    require(archive.read(icon_path) == icon, "Upload icon differs from the plugin icon")
     for name, content in legal.items():
         require(archive.read(name) == content.encode(), f"Incorrect {name} in release")
     require(json.loads(archive.read(".claude-plugin/plugin.json")) == manifest, "Upload manifest")

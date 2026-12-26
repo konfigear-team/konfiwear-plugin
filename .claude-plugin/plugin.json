@@ -1,6 +1,6 @@
 {
   "name": "konfiwear",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "Apache-2.0",
   "description": "Set up a Konfiwear workspace with brand colors, ordered palettes, category trees and Google Fonts.",
   "author": { "name": "Konfiwear", "url": "https://konfiwear.com" },
