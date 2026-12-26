@@ -1,0 +1,21 @@
+[
+  {"name":"get_workspace_setup","arguments":{}},
+  {"name":"list_colors","arguments":{}},
+  {"name":"list_palettes","arguments":{}},
+  {"name":"list_categories","arguments":{}},
+  {"name":"list_fonts","arguments":{}},
+  {"name":"search_google_fonts","arguments":{"query":"Bebas Neue"}},
+  {"name":"save_colors","arguments":{"colors":[
+    {"name":"Harbor Navy","hex":"#102B46"},
+    {"name":"Surf","hex":"#17B6AE"},
+    {"name":"Chalk","hex":"#F7F5EF"}
+  ]}},
+  {"name":"save_palette","arguments":{"name":"Home","colors":["#102B46","#17B6AE","#F7F5EF"]}},
+  {"name":"save_palette","arguments":{"name":"Away","colors":["#F7F5EF","#102B46"]}},
+  {"name":"save_categories","arguments":{"categories":[
+    {"path":["Football","Home shirts"],"code":"FBHOME"},
+    {"path":["Football","Away shirts"],"code":"FBAWAY"}
+  ]}},
+  {"name":"save_fonts","arguments":{"fonts":[{"family":"Bebas Neue","previewText":"HARBOR 24"}]}},
+  {"name":"get_workspace_setup","arguments":{}}
+]

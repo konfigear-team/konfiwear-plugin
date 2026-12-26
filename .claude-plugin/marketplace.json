@@ -1,0 +1,13 @@
+{
+  "name": "konfiwear-plugins",
+  "description": "Workspace setup skills and the Konfiwear MCP connection for Claude.",
+  "metadata": {"description": "Configure custom apparel workspaces with Claude."},
+  "owner": { "name": "Konfiwear" },
+  "plugins": [
+    {
+      "name": "konfiwear",
+      "source": "./",
+      "description": "Connect Claude to one Konfiwear workspace and set up its customizer assets."
+    }
+  ]
+}
