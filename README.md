@@ -49,6 +49,14 @@ Saves affect the connected workspace. A request can involve several independent 
 
 **Protect your key.** Enter it only in the connector or protected plugin prompt. Never share keys, customer data or unredacted logs in a chat or issue.
 
+## License and trademarks
+
+Copyright 2026 KONFIGEAR SP, S.L.
+
+The plugin code and configuration, skills, examples and documentation are available under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. The [Konfiwear logo and plugin icon](TRADEMARKS.md) are excluded from this license. All rights in those brand assets are reserved.
+
+The hosted MCP server and Konfiwear backend remain proprietary. Access to the service requires a Konfiwear workspace with API access and is subject to the [Konfiwear terms of service](https://konfiwear.com/terms-of-service).
+
 ## Maintaining the plugin
 
 The hosted server runs in Konfiwear. This repository contains the client configuration, shared skills, examples and documentation. Run `python scripts/check.py` to validate the release offline and build the Claude upload package. See [release checks](docs/releasing.md) and [changelog](CHANGELOG.md).

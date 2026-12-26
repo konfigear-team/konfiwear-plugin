@@ -1,4 +1,5 @@
 """Check the public plugin offline and build a deterministic Claude upload."""
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -26,6 +27,15 @@ require(market["plugins"][0]["source"] == "./", "Marketplace root")
 require(market["plugins"][0]["name"] == manifest["name"] == "konfiwear", "Plugin name")
 require(market["name"] == "konfiwear-plugins", "Marketplace name")
 require("## " + manifest["version"] in read("CHANGELOG.md"), "Missing release notes")
+require(manifest.get("license") == "Apache-2.0", "Expected an Apache-2.0 manifest")
+legal = {name: read(name) for name in ("LICENSE", "NOTICE", "TRADEMARKS.md")}
+# Match the canonical text from https://www.apache.org/licenses/LICENSE-2.0.txt
+require(hashlib.sha256(legal["LICENSE"].encode()).hexdigest() ==
+        "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "Unexpected Apache license text")
+require("KONFIGEAR SP, S.L." in legal["NOTICE"], "Missing copyright holder")
+for asset in ("assets/konfiwear.svg", ".claude-plugin/icon.png"):
+    require(asset in legal["TRADEMARKS.md"], f"Missing brand asset declaration for {asset}")
 key = manifest["userConfig"]["workspace_key"]
 require(key["required"] and key["sensitive"] and "default" not in key, "Protected credential")
 require(load(".mcp.json") == {"mcpServers": {"konfiwear": {
@@ -92,6 +102,7 @@ require(palettes["Away"] == ["#F7F5EF", "#102B46"], "Away order")
 
 manifest.pop("userConfig")
 files = {".claude-plugin/plugin.json": json.dumps(manifest, indent=2) + "\n"}
+files.update(legal)
 files.update({p.relative_to(ROOT).as_posix(): read(p) for p in skills})
 out = ROOT / "dist/konfiwear-claude.zip"
 out.parent.mkdir(exist_ok=True)
@@ -103,5 +114,8 @@ with ZipFile(out, "w") as archive:
         entry.external_attr = 0o100644 << 16
         archive.writestr(entry, contents, compress_type=ZIP_DEFLATED)
 with ZipFile(out) as archive:
+    for name, content in legal.items():
+        require(archive.read(name) == content.encode(), f"Incorrect {name} in release")
+    require(json.loads(archive.read(".claude-plugin/plugin.json")) == manifest, "Upload manifest")
     require(archive.testzip() is None and set(archive.namelist()) == set(files), "Upload package")
 print(f"Verified {len(skills)} skills, {len(tools)} tools, docs and sample. Built {out.name}.")

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1
+
+- Licensed the plugin, skills, examples and documentation under Apache 2.0 and added the license identifier to the Claude manifest.
+- Added copyright attribution and clarified which brand assets are reserved.
+- Included LICENSE, NOTICE and TRADEMARKS.md in the Claude upload package and added automated checks for them.
+
+The MCP connection, permissions and six workflows are unchanged.
+
 ## 1.0.0
 
 - Added six Claude skills for onboarding, full workspace setup, colors, palettes, categories and fonts.
