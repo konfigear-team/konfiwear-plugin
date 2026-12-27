@@ -1,6 +1,6 @@
 ---
 name: palette-management
-description: Build, rename, inspect and reorder Konfiwear color palettes such as home and away kits. Use when adding or removing a swatch from an existing palette.
+description: Build, rename, reorder, hide or delete Konfiwear color palettes such as home and away kits. Use when adding or removing a swatch from an existing palette.
 ---
 
 # Build an ordered palette
@@ -14,4 +14,6 @@ description: Build, rename, inspect and reorder Konfiwear color palettes such as
 {"name":"Home","colors":["#102B46","#17B6AE","#F7F5EF"]}
 ```
 
-Compare the returned order to the requested order. After an error, call `list_palettes` before retrying. Palettes cannot be hidden or deleted here. If creation is restricted by the plan, report that constraint.
+Compare the returned order to the requested order. After an error, call `list_palettes` before retrying. If creation is restricted by the plan, report that constraint.
+
+To take a palette away from customers, send its `id` with `enabled: false`; its colors stay in it. To remove one for good, list the exact names and which of them customers can see now, say that it cannot be undone, and wait for a clear yes. Visible palettes are deleted too. Then call `delete_palettes` with the ids from `list_palettes`. If the connection may not delete, offer to hide the palette or point to the dashboard. Report what was skipped and why.

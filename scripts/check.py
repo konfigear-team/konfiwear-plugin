@@ -3,6 +3,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
+from xml.etree import ElementTree
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,31 +37,48 @@ require(hashlib.sha256(legal["LICENSE"].encode()).hexdigest() ==
 require("KONFIGEAR SP, S.L." in legal["NOTICE"], "Missing copyright holder")
 for asset in ("assets/konfiwear.svg", ".claude-plugin/icon.png"):
     require(asset in legal["TRADEMARKS.md"], f"Missing brand asset declaration for {asset}")
-key = manifest["userConfig"]["workspace_key"]
-require(key["required"] and key["sensitive"] and "default" not in key, "Protected credential")
+# Claude signs in on a Konfiwear page: no key may be asked for or stored here.
+require("userConfig" not in manifest, "The plugin must not ask for a credential")
 require(load(".mcp.json") == {"mcpServers": {"konfiwear": {
     "type": "http", "url": "https://konfiwear.com/api/mcp",
-    "headers": {"x-api-key": "${user_config.workspace_key}"},
-}}}, "Check the endpoint and credential reference")
+}}}, "Check the endpoint; it takes no headers")
 
-expected = {"onboarding", "workspace-setup", "color-management", "palette-management",
-            "category-management", "font-management"}
+# A copy of the list the Konfiwear server writes in its own tests.
+scopes = {tool["name"]: tool["scopes"] for tool in load("tools.json")}
+tools = set(scopes)
+# Every snake_case word in a doc or skill has to be the name of a tool.
+ANY_TOOL = re.compile(r"\b[a-z]+(?:_[a-z]+)+\b")
+
+rows = re.findall(r"^\| `([a-z]+_[a-z_]+)` \| ([^|]+) \|", read("docs/tools.md"), re.M)
+documented = {name: re.findall(r"`([a-z]+:[a-z-]+)`", cell) for name, cell in rows}
+require(len(rows) == len(documented), "docs/tools.md lists a tool twice")
+require(documented == scopes, "docs/tools.md differs from tools.json: "
+        f"{sorted(k for k in documented.keys() | tools if documented.get(k) != scopes.get(k))}")
+
 skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
-require({p.parent.name for p in skills} == expected, "Skill directory mismatch")
-tools = set(re.findall(r"^\| `([a-z_]+)` \|", read("docs/tools.md"), re.M))
-require(len(tools) == 11, "Expected eleven tools")
+require(len(skills) == sum(p.is_dir() for p in (ROOT / "skills").iterdir()),
+        "A skill folder without SKILL.md")
 covered = set()
 for p in skills:
     contents = read(p)
     header = re.match(r"^---\nname: ([a-z-]+)\ndescription: ([^\n]+)\n---\n", contents)
     require(header and header[1] == p.parent.name and len(header[2]) <= 1024, p)
-    mentioned = set(re.findall(r"`((?:get|save|list|search|update)_[a-z_]+)`", contents))
-    require("get_workspace_setup" in mentioned and mentioned <= tools, p)
+    mentioned = set(ANY_TOOL.findall(contents))
+    require("get_workspace_setup" in mentioned, p)
     covered.update(mentioned)
     for example in re.findall(r"```json\n(.*?)\n```", contents, re.S):
         json.loads(example)
-require(covered == tools, "Missing skill coverage")
+require(tools <= covered, f"In no skill: {sorted(tools - covered)}")
+
+readme = read("README.md")
+for p in skills:
+    require(f"](skills/{p.parent.name}/SKILL.md)" in readme, f"Not in the README: {p.parent.name}")
+counts = set(re.findall(r"\b(\d+) tools\b", readme))
+require(counts == {str(len(tools))}, f"The README counts {counts} tools, not {len(tools)}")
+
 for p in [*ROOT.glob("*.md"), *ROOT.glob("docs/*.md"), *ROOT.glob("examples/*.md"), *skills]:
+    unknown = set(ANY_TOOL.findall(read(p))) - tools
+    require(not unknown, f"{p}: no such tool: {sorted(unknown)}")
     for link in re.findall(r"\]\(([^)]+)\)", read(p)):
         if link.startswith("https://"):
             continue
@@ -69,13 +87,13 @@ for p in [*ROOT.glob("*.md"), *ROOT.glob("docs/*.md"), *ROOT.glob("examples/*.md
         require(target.is_relative_to(ROOT) and target.is_file(), f"{p}: {link}")
         if anchor:
             heads = re.findall(r"^#+ (.+)$", read(target), re.M)
-            require(anchor in [h.lower().replace(" ", "-") for h in heads], link)
+            require(anchor in [re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in heads], link)
 require((ROOT / "assets/konfiwear.svg").is_file(), "Missing logo")
 
 calls = load("examples/harbor.json")
-require({c["name"] for c in calls} == tools - {"update_category"}, "Sample tool coverage")
+require({c["name"] for c in calls} <= tools, "The sample calls an unknown tool")
 require(calls[0]["name"] == calls[-1]["name"] == "get_workspace_setup", "Setup checks")
-colors, palettes, paths, fonts, queries = set(), {}, set(), set(), set()
+colors, palettes, paths, fonts, queries, patterns = set(), {}, set(), set(), set(), set()
 for call in calls:
     name, args = call["name"], call["arguments"]
     if name == "save_colors":
@@ -96,11 +114,16 @@ for call in calls:
         for row in args["fonts"]:
             require(row["family"] in queries, "Search first")
             fonts.add(row["family"])
-require(list(map(len, [colors, palettes, paths, fonts])) == [3, 2, 3, 1], "Sample counts")
+    elif name == "save_patterns":
+        for row in args["patterns"]:
+            require(ElementTree.fromstring(row["svg"]).get("viewBox"), "A tile needs a viewBox")
+            require(row["enabled"] is False, "The sample pattern stays hidden")
+            patterns.add(row["name"])
+require(list(map(len, [colors, palettes, paths, fonts, patterns])) == [3, 2, 3, 1, 1],
+        "Sample counts")
 require(palettes["Home"] == ["#102B46", "#17B6AE", "#F7F5EF"], "Home order")
 require(palettes["Away"] == ["#F7F5EF", "#102B46"], "Away order")
 
-manifest.pop("userConfig")
 files = {".claude-plugin/plugin.json": json.dumps(manifest, indent=2) + "\n"}
 files.update(legal)
 files.update({p.relative_to(ROOT).as_posix(): read(p) for p in skills})

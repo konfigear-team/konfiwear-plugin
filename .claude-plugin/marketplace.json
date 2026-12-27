@@ -7,7 +7,7 @@
     {
       "name": "konfiwear",
       "source": "./",
-      "description": "Connect Claude to one Konfiwear workspace and set up its customizer assets."
+      "description": "Connect Claude to one Konfiwear workspace and set up its colors, palettes, categories, fonts, patterns and designs."
     }
   ]
 }

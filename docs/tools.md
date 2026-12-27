@@ -1,42 +1,96 @@
 # Konfiwear MCP tool reference
 
-One standard workspace key selects one workspace. Never supply an account ID. A write scope includes the corresponding read scope. Start every workflow with `get_workspace_setup`.
+One connection is for one workspace, so no tool takes an account ID. Start with `get_workspace_setup`.
 
-| Tool | Required scope | Arguments and result |
+The scope says what an API key needs. A `write` scope includes `read` for the same area. No `write` scope includes `delete`. With **Read and change**, an assistant that signed in can use every tool your role allows, except those that delete.
+
+| Tool | Scope | What it does |
 | --- | --- | --- |
-| `get_workspace_setup` | Any resource read scope below | `{}` returns workspace name, accessible counts and the names of empty areas in `missing`. |
-| `list_colors` | `read:colors` | Optional `enabled` boolean filters visible or hidden colors. Returns colors and total. |
-| `save_colors` | `write:colors` | `colors` array of 1–200 rows. Returns counts and saved colors. |
-| `list_palettes` | `read:colors` | `{}` returns palettes and each palette's ordered swatches. |
-| `save_palette` | `write:colors` | One palette object. Returns status and the saved palette. |
-| `list_categories` | `read:categories` | `{}` returns product and asset categories, parents first, with paths and IDs. |
-| `save_categories` | `write:categories` | `categories` array of 1–100 rows. Returns counts and target categories. |
-| `update_category` | `write:categories` | One category ID and changes. Returns status and the resulting category. |
-| `list_fonts` | `read:fonts` | `{}` returns workspace font families, names, sources, previews and visibility. |
-| `search_google_fonts` | `read:fonts` | `query` of 2–100 characters. Up to 20 matches with family, category and styles. |
-| `save_fonts` | `write:fonts` | `fonts` array of 1–50 rows. Returns counts and saved fonts. |
+| `get_workspace_setup` | Any of `read:colors`, `read:categories`, `read:fonts`, `read:patterns`, `read:designs` | The workspace name, the total and visible number of items per area, and the empty areas in `missing`. |
+| `list_colors` | `read:colors` | Colors with hex, Pantone, CMYK and visibility. `enabled` lists only visible or only hidden ones. |
+| `save_colors` | `write:colors` | Creates or updates 1–200 colors. |
+| `list_palettes` | `read:colors` | Palettes with their colors in order. |
+| `save_palette` | `write:colors` | Creates, updates, hides or shows one palette. |
+| `delete_palettes` | `delete:colors` | Deletes 1–100 palettes. Their colors stay. |
+| `list_categories` | `read:categories` | Categories with path, code, visibility and how many products and assets they hold. |
+| `save_categories` | `write:categories` | Creates or updates 1–100 categories by path. |
+| `update_category` | `write:categories` | Renames, moves, hides or shows one category. |
+| `delete_categories` | `delete:categories` | Deletes 1–100 empty categories. |
+| `list_fonts` | `read:fonts` | Fonts with source, preview text, visibility and how often each is used. |
+| `search_google_fonts` | `read:fonts` | Up to 20 Google Fonts families whose name contains a query of 2–100 characters. |
+| `save_fonts` | `write:fonts` | Adds Google Fonts or changes 1–50 fonts. |
+| `delete_fonts` | `delete:fonts` | Deletes 1–50 fonts that nothing uses. |
+| `list_products` | `read:products` | Products with name, code and visibility, 100 at a time. `search` finds a part of the name or code. |
+| `create_artwork_upload` | Any of `write:patterns`, `write:designs` | A link where the user uploads up to 20 SVG files. It works for 30 minutes. |
+| `list_artwork_uploads` | Any of `write:patterns`, `write:designs` | The files uploaded through that link that are not saved yet. |
+| `list_patterns` | `read:patterns` | Patterns with their image, visibility and products. |
+| `save_patterns` | `write:patterns` | Creates or updates 1–20 patterns. |
+| `delete_patterns` | `delete:patterns` | Deletes 1–100 patterns that nothing uses. |
+| `list_design_zones` | `read:designs` | The color zones: the parts of a design that customers can recolor. |
+| `list_designs` | `read:designs` | Designs with tag, price, visibility and products, 100 at a time. |
+| `save_designs` | `write:designs` | Creates or updates 1–20 designs. |
+| `delete_designs` | `delete:designs` | Deletes 1–100 designs that nothing uses. |
 
-## Write arguments
+Products and color zones can be read here and are changed in the dashboard.
 
-Omitted fields keep their values. The IDs below are UUIDs returned by list tools. Use case-insensitive matching for natural keys. Never guess which duplicate the user meant.
+## Saving
 
-| Resource | Match and create | Optional changes |
-| --- | --- | --- |
-| Color | Match by `id`, otherwise `hex`. New rows need `name` and `hex` (#RGB or #RRGGBB). | `name`, `hex`, `enabled`, `pantone`, `cmyk`. Null clears Pantone or CMYK. |
-| Palette | Match by `id`, otherwise `name`. New palettes need a name and `colors` of 1–200 existing hexes. | `description` (up to 500 characters, null clears), `colors`, or `name` with an ID to rename. |
-| Category batch | A `path` array of 1–5 names. Missing ancestors are created. | `code` (1–10 letters or digits, stored uppercase, null clears), `enabled`. |
-| Single category | Required `id`. | `name`, `parentId` (null moves to root), `code`, `enabled`. |
-| Font | Required `family`. Use the exact Google Fonts result for a new family. | `name`, `previewText` (up to 500 characters, null clears), `enabled`. |
+A field that is left out keeps its value. Sending the same call again changes nothing, except for a new pattern or design: the repeat is refused, because the name now exists. Letter case does not matter when items are matched.
+
+| Item | How it is matched | Needed for a new one | Other fields |
+| --- | --- | --- | --- |
+| Color | `id`, otherwise `hex` | `name`, `hex` (#RGB or #RRGGBB) | `pantone`, `cmyk` (null clears), `enabled` |
+| Palette | `id`, otherwise `name` | `name`, `colors` (1–200 hexes that already exist) | `description` (null clears), `enabled` |
+| Category, by path | `path` of 1–5 names | `path`. Missing parents are created | `code` (1–10 letters or digits, null clears), `enabled` |
+| Category, one | `id` | Not possible | `name`, `parentId` (null moves to the top), `code`, `enabled` |
+| Font | `family` | `family`, exactly as `search_google_fonts` returns it | `name`, `previewText` (null clears), `enabled` |
+| Pattern | `id` | `name` and artwork | `enabled`, `productRule`, `productIds` |
+| Design | `id` | `name`. Without artwork it stays hidden | `description`, `tag` (null clears), `price`, `enabled`, `productRule`, `productIds` |
+
+To change a pattern or design, send its `id`.
+
+**New items are visible at once** unless you send `enabled: false`. A new pattern or design is offered on every product, and a new design has price 0, unless you say otherwise.
 
 ### Changes worth previewing
 
-- **Print colors.** Use only supplied CMYK and Pantone values. If a color has a print recipe, changing its hex requires an explicit recipe decision. Resend the saved recipe to retain it, send the supplied replacement, or use null to clear it.
-- **Palette order.** Sending `colors` replaces the full list. Omit the field for a metadata-only change. Creation requires custom color support on the workspace plan.
-- **Category visibility.** Showing a parent can reveal previously hidden descendants. A deeper row in the same batch can override a parent. A move changes the path. A rename retains the category slug.
-- **Large changes.** Show the list before saving more than 20 items. Submit one write at a time. Check the returned counts (`created`, `updated`, `unchanged`) or single-item status.
+- **Print colors.** CMYK is what gets printed. Use only values the user supplied. To change the hex of a color with a CMYK recipe, send the recipe too: the same one, a new one, or null to remove it.
+- **Palette order.** `colors` replaces the whole list. Leave it out to change only the name or description.
+- **Category visibility.** Hiding or showing a category does the same to everything below it, also to what was hidden before.
+- **Products of a pattern or design.** `productRule` is `all`, `include` (only `productIds`) or `exclude` (all but `productIds`). `productIds` replaces the whole list, up to 200 products. `all` clears the stored list. Switching between `include` and `exclude` without `productIds` keeps the list, which then means the opposite.
+- **Hiding a pattern or design.** It is then also missing when someone opens an old quote or saved design that uses it.
+- **Large changes.** Show the list before saving more than 20 items.
 
-## Transport and recovery
+Read the `warnings` in an answer and pass them on. The change is saved, but something about it may surprise the user.
 
-Use Streamable HTTP at `POST /api/mcp` with a standard key in `x-api-key`. The server also accepts a bearer key. Send one JSON-RPC message per request, up to 512 KB. Use `Content-Type: application/json` and `Accept: application/json, text/event-stream`. Requests count against the key's API limits.
+## Artwork
 
-Inspect `isError` even on HTTP 200. Validation errors reject the call before writes. An interrupted operation can leave partial changes. Re-read state before retrying. See the [sample arguments](../examples/harbor.json) and [error guide](troubleshooting.md).
+Patterns and designs take SVG files of up to 4 MB. Send one of three:
+
+| Field | Use it for |
+| --- | --- |
+| `uploadId` | Real files. Call `create_artwork_upload`, give the user the link, then call `list_artwork_uploads` with its `batchId` |
+| `svgUrl` | A file on a public `https` address |
+| `svg` | The text of a small file, up to 400,000 characters |
+
+Anyone with the upload link can add files for 30 minutes, so give it to the user only. A file is removed once it is saved, or after a day.
+
+In a **design**, give each part that customers can recolor the key of a color zone as its `id`. In a **pattern**, use a `viewBox` and write each fill as a hex color. White counts as background.
+
+## Deleting
+
+Deleting needs an API key with **Change and delete** for that area. An assistant that signed in cannot delete.
+
+- A deletion cannot be undone. Show the user the exact names and wait for their yes.
+- What is in use is skipped, with the reason. Offer to hide it instead. Palettes are the exception: they are deleted even when customers can see them.
+- These scopes are for the tools here. In the Konfiwear REST API, `write:patterns` and `write:designs` already allow deleting, so keep every key safe.
+- Colors cannot be deleted, only hidden. A default design is never deleted.
+- Text in artwork counts as using a font. If a file cannot be read, unused fonts are skipped too.
+- A hidden font is also left out of print files made from then on.
+
+## For your own client
+
+Send `POST` requests to `https://konfiwear.com/api/mcp` over MCP Streamable HTTP, with the key in `x-api-key`. Send one JSON-RPC message per request, up to 512 KB, with `Content-Type: application/json` and `Accept: application/json, text/event-stream`.
+
+Check `isError` also when the status is 200. If a call is wrong, nothing is saved. After a failure on our side, part of it may be saved, so list the items before you try again.
+
+[Sample arguments](../examples/harbor.json) · [Troubleshooting](troubleshooting.md)

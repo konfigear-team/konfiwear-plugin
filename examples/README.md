@@ -1,10 +1,10 @@
 # A first workspace for Harbor FC
 
-Use an empty test workspace. The sample names and values are fictional. [harbor.json](harbor.json) contains individual tool calls in sequence for review. Do not send the array as a JSON-RPC batch. Run the first six read calls before deciding whether to save. Confirm that Bebas Neue is available.
+Use an empty test workspace. The sample names and values are fictional. [harbor.json](harbor.json) contains individual tool calls in sequence for review. Do not send the array as a JSON-RPC batch. Run the first seven read calls before deciding whether to save. Confirm that Bebas Neue is available.
 
 ## Preview the brief
 
-> Check my Konfiwear workspace and preview this setup. Make no changes. Use Harbor Navy #102B46, Surf #17B6AE and Chalk #F7F5EF. Order the Home palette Navy, Surf, Chalk and the Away palette Chalk, Navy. Under Football add Home shirts (FBHOME) and Away shirts (FBAWAY). Find Bebas Neue and use HARBOR 24 as the preview. Flag any existing labels or palette members that would change.
+> Check my Konfiwear workspace and preview this setup. Make no changes. Use Harbor Navy #102B46, Surf #17B6AE and Chalk #F7F5EF. Order the Home palette Navy, Surf, Chalk and the Away palette Chalk, Navy. Under Football add Home shirts (FBHOME) and Away shirts (FBAWAY). Find Bebas Neue and use HARBOR 24 as the preview. Draw a small tile of vertical navy and white stripes as the hidden pattern Harbor Stripes. Flag any existing labels or palette members that would change.
 
 ## Apply and verify
 
@@ -16,8 +16,9 @@ Use an empty test workspace. The sample names and values are fictional. [harbor.
 | Palettes | 2, with three swatches in Home and two in Away |
 | Categories | 3, including the Football parent |
 | Fonts | 1, Bebas Neue with the preview HARBOR 24 |
+| Patterns | 1, Harbor Stripes, hidden |
 
-Repeat the preview. It should propose no additional changes. If a step failed, check what was saved before retrying.
+Repeat the preview. It should propose no additional changes. In the file, only `save_patterns` is not safe to send again as it is: a pattern is matched by its ID, so a second one with the same name is refused. If a step failed, check what was saved before retrying.
 
 ## Other prompts
 
@@ -25,4 +26,6 @@ Repeat the preview. It should propose no additional changes. If a step failed, c
 - “Preview appending Surf to Away without dropping existing swatches.”
 - “What would become visible if I showed Football? List affected descendants first.”
 - “Rename Football → Home shirts to Match shirts using its existing ID. Keep the existing code.”
+- “I have six SVG kit designs. Give me an upload link, then tell me which color zones each file lacks.”
+- “Which patterns are hidden, and on which products are the others offered?”
 - “Find Google Fonts matching Bebas and show their available styles without adding them.”

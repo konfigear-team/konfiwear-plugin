@@ -1,18 +1,27 @@
 # Troubleshooting
 
-| Symptom | What to check |
+| What you see | What to do |
 | --- | --- |
-| No setup card or HTTP 404 | Check that the workspace has API access and the MCP rollout is enabled. Copy the full server path from Settings → API keys. Installing a plugin cannot deploy the server. |
-| No tools after ZIP upload | The upload contains skills only. Add the [Claude connector](claude.md#claude-web-and-desktop) and enable it in the conversation. |
-| Duplicate tools or wrong workspace | Stop before saving. Disable duplicate connections, choose the intended key and check the returned workspace name again. |
-| HTTP 401 | Check expiry, revocation and the exact header name `x-api-key`. Re-enter the standard key using the protected field. |
-| HTTP 403 | Confirm plan access and key type. An Illustrator key cannot authenticate this server. Use the connector instead of calling from another website. |
-| Missing area or permission error | Ask the owner for the indicated scope only. Palettes use color permissions. A write permission includes read access for that resource. |
-| HTTP 405, 406 or 415 | A browser visit cannot test the endpoint. Use an MCP client with POST, JSON and both JSON and event-stream response formats. |
-| HTTP 413 or 429 | Keep requests under 512 KB and within the [tool limits](tools.md). For throttling, wait for the Retry-After interval. |
-| A palette is missing colors | List workspace colors, verify the hex values and check that custom palettes are available on the plan. Save missing colors before sending the full ordered palette. |
-| A font cannot be added | Search Google Fonts again and copy the exact family. If the catalog is unavailable, retry later. Upload licensed font files in the dashboard. |
-| A write timed out or failed | List the affected resources before retrying. Compare the saved state with the intended change. Retry only missing changes. |
-| ChatGPT cannot connect | [Coming soon, pending OAuth](chatgpt.md). Keep your key private. |
+| No **Connect** button in **Settings → API and MCP** | The workspace needs a plan with API access: Pro or Enterprise on hosted plans. Signing in needs it too. If the plan is right, your role does not manage API keys: ask an owner. |
+| Claude has the skills but no tools | The upload contains the skills only. Add the [connector](claude.md#claude-web-and-desktop) and enable it in the chat. |
+| Claude Code asks you to sign in | Enter `/mcp`, choose `plugin:konfiwear:konfiwear` and sign in. Version 1.0 used a key; [see what changed](claude.md#updating-from-version-10). |
+| "This request is no longer valid" | The page was open for more than 15 minutes or in another browser. Connect again from your assistant. |
+| "Your role does not allow this" | Ask an owner of the workspace to change your role. |
+| "This connection was not given access to this" | It was connected as **Read only**, or before the tool existed. Disconnect it and connect again with **Read and change**. |
+| "An assistant connected by signing in cannot delete" | Delete it in the dashboard, or use [an API key that can delete](../INSTALL.md#connect-with-an-api-key). |
+| "This API key needs the scope…" | Ask an owner for a new key with that area. |
+| ChatGPT does not show a new tool | An admin refreshes the tool list in the workspace settings of ChatGPT. |
+| Two sets of tools, or the wrong workspace | Stop before saving. Keep one connection and check the workspace name again. |
+| HTTP 401 | With a key: check that it is not expired, paused or revoked, and that the header is `x-api-key`. After signing in: connect again. |
+| HTTP 403 | Check the plan. A key of the Illustrator plugin does not work here, and neither does a request from a page of another website. |
+| HTTP 405, 406 or 415 | The address does not open in a browser. Use an MCP client. |
+| HTTP 413 or 429 | Keep a request under 512 KB. When over a limit, wait for the `Retry-After` seconds. |
+| An upload link does not work | It works for 30 minutes and 20 SVG files. Ask for a new one. |
+| "Customers cannot recolor" a design | Its parts lack the keys of the color zones. Compare the ids in the file with `list_design_zones`. |
+| A new design stays hidden | It has no artwork yet. Save its SVG file, then show it. |
+| A palette is missing colors | Save the missing colors first, then send the full list. New palettes need a plan with custom colors. |
+| A font cannot be added | Search Google Fonts again and use the exact family. Upload your own font files in the dashboard. |
+| "Another change to this workspace is still running" | Wait a moment, then try again. |
+| A save failed or timed out | List the items first. Repeat only what is missing. |
 
-A tool error may arrive with HTTP 200 and `isError: true`. For support, provide the tool name, time, plugin version and redacted error. Remove API keys and private workspace details.
+For support, send the tool name, the time, the plugin version and the error. Remove keys and private details first.

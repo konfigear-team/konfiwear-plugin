@@ -1,19 +1,21 @@
 # Connect Claude
 
-[Create a workspace key](../INSTALL.md#get-a-workspace-key) first. Use one connection per workspace to prevent duplicate tool sets. The hosted endpoint uses Streamable HTTP at `https://konfiwear.com/api/mcp`. Confirm that your deployment shows that address before using the bundled Claude Code configuration.
+The server address is `https://konfiwear.com/api/mcp`. If your Konfiwear runs on another domain, ask an owner for the address under **Settings → API and MCP → Connect**. Signing in may not be available there; then [use an API key](../INSTALL.md#connect-with-an-api-key). Use one connection per workspace.
 
 ## Claude web and Desktop
 
-1. In Claude, open **Connectors**, choose **Add** and add a custom web connector. Use the exact server address from the Konfiwear dashboard. Check the domain before entering any credentials.
-2. Choose **API key** as the sign-in method and a custom header named `x-api-key`. Enter just the key in the credential field. Save and enable the connector.
-3. For the six guided workflows, download [konfiwear-claude.zip](https://github.com/konfigear-team/konfiwear-plugin/releases/latest/download/konfiwear-claude.zip). In Claude's plugin settings, upload the custom plugin and enable it. This package contains the skills only. The connector from step 2 supplies access to Konfiwear.
-4. Open a new chat and [verify the connection](../INSTALL.md#verify-the-connection). If plugin uploads are unavailable on your plan, the connector still provides tools. Use the [example prompts](../examples/README.md) directly.
+1. In Claude, add a custom connector with the server address and choose **Connect**.
+2. [Sign in and allow access](../INSTALL.md#connect-by-signing-in).
+3. For the guided workflows, download [konfiwear-claude.zip](https://github.com/konfigear-team/konfiwear-plugin/releases/latest/download/konfiwear-claude.zip). In Claude's plugin settings, upload it and enable it. It contains the skills only; the connector from step 1 gives access to Konfiwear.
+4. Open a new chat and [verify the connection](../INSTALL.md#verify-the-connection).
 
-On a managed plan, ask the administrator to review access before adding the connector. Anyone allowed to use a shared key can exercise its permissions. Prefer the narrowest suitable scopes.
+If you cannot upload plugins on your plan, the connector works without them. Use the [example prompts](../examples/README.md).
+
+On Claude Team and Enterprise, an owner adds the connector, and each person signs in with their own Konfiwear account.
 
 ## Claude Code
 
-Use a current Claude Code with support for sensitive plugin settings. Run these slash commands one at a time in Claude Code.
+Run these commands one at a time in Claude Code.
 
 ```text
 /plugin marketplace add konfigear-team/konfiwear-plugin
@@ -21,12 +23,22 @@ Use a current Claude Code with support for sensitive plugin settings. Run these 
 /reload-plugins
 ```
 
-Enter the key only in the masked **Konfiwear workspace API key** prompt. The plugin uses Claude Code's credential store. If no prompt appears, open `/plugin`, select the installed plugin and configure it. Stop if your version lacks a protected field. Do not edit the header in the repository.
+Then enter `/mcp`, choose `plugin:konfiwear:konfiwear` and [sign in](../INSTALL.md#connect-by-signing-in). To check the workspace, run `/konfiwear:onboarding`.
 
-Open `/mcp` to check the connection, then run `/konfiwear:onboarding`. The plugin bundles the six skills and the hosted MCP configuration. Skip the separate upload and manual connector. For another deployment, use its own connector following the web instructions above.
+The plugin includes the skills and the connection, so skip the upload above. It connects to `konfiwear.com`. For another domain, or [with an API key](../INSTALL.md#connect-with-an-api-key), add the server with the command from the dashboard, and turn off the plugin's own server in `/mcp` so that only one is active.
 
-## Maintain access
+### Updating from version 1.0
 
-- Rotate the key before expiry. Update the protected setting, confirm the workspace with a read-only check, then revoke the old key. Revoke a suspected leak immediately.
-- To update Claude Code, refresh the marketplace in `/plugin`, update the installed plugin and reload. For a manual upload, replace the package with the latest release.
-- For help, see [Anthropic's connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) and [plugin guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude).
+Version 1.0 asked for an API key. From 1.1 the plugin asks you to sign in instead.
+
+1. Enter `/plugin`, open Konfiwear under **Installed** and choose **Update now**. Then run `/reload-plugins`.
+2. Enter `/mcp`, choose `plugin:konfiwear:konfiwear` and sign in once.
+3. If nothing else uses your old key, revoke it under **Settings → API and MCP**.
+
+## Keep access
+
+- A connection ends after 90 days without use, or when you leave the workspace. Changing your password does not end it.
+- When Konfiwear gets tools for a new area, connect again to allow them. Until then the assistant says that it was not given access.
+- An API key ends on its own date. Create a new one before that, change it in your assistant, then revoke the old one.
+
+[Anthropic's connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) · [Anthropic's plugin guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)

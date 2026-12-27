@@ -1,53 +1,59 @@
 <img src="assets/konfiwear.svg" width="70" alt="Konfiwear">
 
-# Konfiwear for Claude
+# Konfiwear for AI assistants
 
-Turn a club's brand brief into workspace colors, home and away palettes, product categories and Google Fonts. Six skills guide Claude through eleven tools on the Konfiwear Model Context Protocol (MCP) server.
+Tell your assistant what your club or brand looks like, and it sets up your Konfiwear workspace: colors, palettes, categories, Google Fonts, patterns and designs. This repository has the Claude plugin, its skills and the guides for the 24 tools of the Konfiwear Model Context Protocol (MCP) server.
 
-[Install](INSTALL.md) · [Try a club brief](examples/README.md) · [Explore all 11 tools](docs/tools.md) · [Troubleshooting](docs/troubleshooting.md)
+[Install](INSTALL.md) · [Try a club brief](examples/README.md) · [All 24 tools](docs/tools.md) · [Troubleshooting](docs/troubleshooting.md)
 
-| Platform | Availability in v1.0 |
+| Assistant | How it connects |
 | --- | --- |
-| [Claude web and Desktop](docs/claude.md#claude-web-and-desktop) | Connect a workspace and add the skills package |
-| [Claude Code](docs/claude.md#claude-code) | Install the plugin from GitHub |
-| [ChatGPT](docs/chatgpt.md) | **Coming soon** · waiting for OAuth |
+| [Claude web, Desktop and phone](docs/claude.md#claude-web-and-desktop) | Sign in. Skills as an optional upload |
+| [Claude Code](docs/claude.md#claude-code) | Sign in. The plugin includes the skills |
+| [ChatGPT Business, Enterprise and Edu](docs/chatgpt.md) | Sign in |
+| [Cursor and others](INSTALL.md#connect-with-an-api-key) | API key |
 
-**Server availability** — Both Claude options require the Konfiwear MCP rollout. Check for **Connect an AI assistant** in your workspace under **Settings → API keys**. Installing this plugin alone does not enable the server.
+You need a Konfiwear workspace. On hosted plans, it must be on Pro or Enterprise.
 
-## Quick install for Claude Code
+## Quick start for Claude Code
 
-After [creating a workspace key](INSTALL.md#get-a-workspace-key), run the following in Claude Code 2.1.275 or later. Enter your key only in the protected plugin setting.
+Run these commands one at a time.
 
 ```text
-/plugin install konfiwear --marketplace konfigear-team/konfiwear-plugin
+/plugin marketplace add konfigear-team/konfiwear-plugin
+/plugin install konfiwear@konfiwear-plugins
+/reload-plugins
 ```
 
-For Claude web and Desktop, [connect the server and upload the skills](docs/claude.md#claude-web-and-desktop).
-
-## Start with a read-only check
+Enter `/mcp`, choose `plugin:konfiwear:konfiwear` and sign in. Then start with a check that changes nothing.
 
 > Check my Konfiwear workspace. Show its name, what is already set up, and which areas you cannot see. Make no changes.
 
-Then try a small change with a preview.
+Next, try a small change with a preview.
 
 > Compare Harbor Navy (#102B46), Surf (#17B6AE) and Chalk (#F7F5EF) with my existing colors. Preview a Home palette in that order. Wait for my approval before saving.
 
-## Choose a workflow
+## Skills
 
 | Skill | When to use it |
 | --- | --- |
-| [Onboarding](skills/onboarding/SKILL.md) | Verify the workspace, access and empty areas |
-| [Workspace setup](skills/workspace-setup/SKILL.md) | Plan and apply a complete brand brief in stages |
-| [Color management](skills/color-management/SKILL.md) | Import screen colors and preserve supplied print recipes |
-| [Palette management](skills/palette-management/SKILL.md) | Build home and away palettes or reorder existing swatches |
-| [Category management](skills/category-management/SKILL.md) | Create paths, move branches and review visibility changes |
-| [Font management](skills/font-management/SKILL.md) | Find Google Fonts and manage labels and previews |
+| [Onboarding](skills/onboarding/SKILL.md) | Check the connection, the workspace and what is still empty |
+| [Workspace setup](skills/workspace-setup/SKILL.md) | Apply a complete brand brief in stages |
+| [Color management](skills/color-management/SKILL.md) | Import colors and keep supplied print recipes |
+| [Palette management](skills/palette-management/SKILL.md) | Build, reorder, hide or delete palettes |
+| [Category management](skills/category-management/SKILL.md) | Create, move, hide or clean up categories |
+| [Font management](skills/font-management/SKILL.md) | Find Google Fonts, change labels, clean up unused fonts |
+| [Pattern management](skills/pattern-management/SKILL.md) | Add repeating SVG artwork and choose its products |
+| [Design management](skills/design-management/SKILL.md) | Add SVG designs that customers can recolor, with price and products |
 
-## What changes in Konfiwear
+## What an assistant can and cannot do
 
-Saves affect the connected workspace. A request can involve several independent writes. Ask for a preview when reviewing a brief. Claude can hide colors, categories and fonts. Deletion, font file uploads, category images and global ordering remain in the dashboard.
+- **It changes your live workspace.** Ask for a preview first when you are not sure. One request can lead to several saves.
+- **It hides rather than deletes.** With these tools, only an API key that you allow to delete can remove palettes, empty categories and unused fonts, patterns and designs. Colors are never deleted.
+- **It cannot change products or color zones yet**, upload font files, or change category images and sort order. Use the dashboard for these.
+- **It cannot see quotes, orders or customers.**
 
-**Protect your key.** Enter it only in the connector or protected plugin prompt. Never share keys, customer data or unredacted logs in a chat or issue.
+Never share API keys, upload links or customer data in a chat or an issue.
 
 ## License and trademarks
 
@@ -59,4 +65,4 @@ The hosted MCP server and Konfiwear backend remain proprietary. Access to the se
 
 ## Maintaining the plugin
 
-The hosted server runs in Konfiwear. This repository contains the client configuration, shared skills, examples and documentation. Run `python scripts/check.py` to validate the release offline and build the Claude upload package. See [release checks](docs/releasing.md) and [changelog](CHANGELOG.md).
+The hosted server runs in Konfiwear. This repository contains the connection settings, skills, examples and documentation. Run `python scripts/check.py` to validate the release offline and build the Claude upload package. See [release checks](docs/releasing.md) and [changelog](CHANGELOG.md).

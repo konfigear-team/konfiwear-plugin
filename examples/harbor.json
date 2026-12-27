@@ -4,6 +4,7 @@
   {"name":"list_palettes","arguments":{}},
   {"name":"list_categories","arguments":{}},
   {"name":"list_fonts","arguments":{}},
+  {"name":"list_patterns","arguments":{}},
   {"name":"search_google_fonts","arguments":{"query":"Bebas Neue"}},
   {"name":"save_colors","arguments":{"colors":[
     {"name":"Harbor Navy","hex":"#102B46"},
@@ -17,5 +18,10 @@
     {"path":["Football","Away shirts"],"code":"FBAWAY"}
   ]}},
   {"name":"save_fonts","arguments":{"fonts":[{"family":"Bebas Neue","previewText":"HARBOR 24"}]}},
+  {"name":"save_patterns","arguments":{"patterns":[{
+    "name":"Harbor Stripes",
+    "svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 40 40\"><rect width=\"40\" height=\"40\" fill=\"#FFFFFF\"/><rect width=\"20\" height=\"40\" fill=\"#102B46\"/></svg>",
+    "enabled":false
+  }]}},
   {"name":"get_workspace_setup","arguments":{}}
 ]
