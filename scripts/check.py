@@ -46,7 +46,9 @@ require(load(".mcp.json") == {"mcpServers": {"konfiwear": {
 # A copy of the list the Konfiwear server writes in its own tests.
 scopes = {tool["name"]: tool["scopes"] for tool in load("tools.json")}
 tools = set(scopes)
-# Every snake_case word in a doc or skill has to be the name of a tool.
+# Every snake_case word in a doc or skill has to be the name of a tool, or one
+# of these values that a tool takes.
+TOOL_VALUES = {"product_photo", "fabric_image", "opt_in"}
 ANY_TOOL = re.compile(r"\b[a-z]+(?:_[a-z]+)+\b")
 
 rows = re.findall(r"^\| `([a-z]+_[a-z_]+)` \| ([^|]+) \|", read("docs/tools.md"), re.M)
@@ -77,7 +79,7 @@ counts = set(re.findall(r"\b(\d+) tools\b", readme))
 require(counts == {str(len(tools))}, f"The README counts {counts} tools, not {len(tools)}")
 
 for p in [*ROOT.glob("*.md"), *ROOT.glob("docs/*.md"), *ROOT.glob("examples/*.md"), *skills]:
-    unknown = set(ANY_TOOL.findall(read(p))) - tools
+    unknown = set(ANY_TOOL.findall(read(p))) - tools - TOOL_VALUES
     require(not unknown, f"{p}: no such tool: {sorted(unknown)}")
     for link in re.findall(r"\]\(([^)]+)\)", read(p)):
         if link.startswith("https://"):

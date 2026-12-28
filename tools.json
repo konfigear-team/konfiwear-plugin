@@ -11,7 +11,8 @@
       "read:designs",
       "read:products",
       "read:graphics",
-      "read:fabrics"
+      "read:fabrics",
+      "read:storefront"
     ]
   },
   {
@@ -185,21 +186,43 @@
     ]
   },
   {
+    "name": "list_brand_logos",
+    "title": "List brand logos",
+    "kind": "read",
+    "scopes": [
+      "read:graphics"
+    ]
+  },
+  {
+    "name": "save_brand_logos",
+    "title": "Save brand logos",
+    "kind": "write",
+    "scopes": [
+      "write:graphics"
+    ]
+  },
+  {
     "name": "create_artwork_upload",
-    "title": "Create artwork upload link",
+    "title": "Create upload link",
     "kind": "read",
     "scopes": [
       "write:patterns",
-      "write:designs"
+      "write:designs",
+      "write:products",
+      "write:fabrics",
+      "write:graphics"
     ]
   },
   {
     "name": "list_artwork_uploads",
-    "title": "List uploaded artwork",
+    "title": "List uploaded files",
     "kind": "read",
     "scopes": [
       "write:patterns",
-      "write:designs"
+      "write:designs",
+      "write:products",
+      "write:fabrics",
+      "write:graphics"
     ]
   },
   {
@@ -265,6 +288,22 @@
     "kind": "write",
     "scopes": [
       "delete:designs"
+    ]
+  },
+  {
+    "name": "get_storefront_settings",
+    "title": "Get shop settings",
+    "kind": "read",
+    "scopes": [
+      "read:storefront"
+    ]
+  },
+  {
+    "name": "update_storefront_settings",
+    "title": "Change shop settings",
+    "kind": "write",
+    "scopes": [
+      "write:storefront"
     ]
   }
 ]

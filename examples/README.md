@@ -33,6 +33,9 @@ Repeat the preview. It should propose no additional changes. In the file, only `
 - “Which print zones does Harbor home shirt have, and what does each one cost?”
 - “Copy the print zones of Harbor home shirt to Harbor away shirt.”
 - “Here is the list of our mill. Preview it as fabrics and tell me which data is missing.”
+- “I have photos and GLB files for both shirts. Give me the upload links, then add each file to the right shirt.”
+- “Put our crest on all jerseys. Tell me which files you need for dark and light garments.”
+- “Show me the currency, VAT and language of my shop. Change nothing.”
 - “Customers may choose only Navy and Chalk for the sleeves.”
 - “I have six SVG kit designs. Give me an upload link, then tell me which color zones each file lacks.”
 - “Which patterns are hidden, and on which products are the others offered?”

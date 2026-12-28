@@ -2,9 +2,9 @@
 
 # Konfiwear for AI assistants
 
-Tell your assistant what your club or brand looks like, and it sets up your Konfiwear workspace: colors, palettes, color zones, categories, products with prices, print zones, fabrics, Google Fonts, patterns and designs. This repository has the Claude plugin, its skills and the guides for the 32 tools of the Konfiwear Model Context Protocol (MCP) server.
+Tell your assistant what your club or brand looks like, and it sets up your Konfiwear workspace: colors, palettes, color zones, categories, products with prices, photos and 3D models, print zones, fabrics, brand logos, Google Fonts, patterns, designs and shop settings. This repository has the Claude plugin, its skills and the guides for the 36 tools of the Konfiwear Model Context Protocol (MCP) server.
 
-[Install](INSTALL.md) · [Try a club brief](examples/README.md) · [All 32 tools](docs/tools.md) · [Troubleshooting](docs/troubleshooting.md)
+[Install](INSTALL.md) · [Try a club brief](examples/README.md) · [All 36 tools](docs/tools.md) · [Troubleshooting](docs/troubleshooting.md)
 
 | Assistant | How it connects |
 | --- | --- |
@@ -43,19 +43,22 @@ Next, try a small change with a preview.
 | [Palette management](skills/palette-management/SKILL.md) | Build, reorder, hide or delete palettes |
 | [Category management](skills/category-management/SKILL.md) | Create, move, hide or clean up categories |
 | [Font management](skills/font-management/SKILL.md) | Find Google Fonts, change labels, clean up unused fonts |
-| [Product management](skills/product-management/SKILL.md) | Add products, set prices and sizes, find what is missing |
+| [Product management](skills/product-management/SKILL.md) | Add products with photos and 3D models, set prices and sizes, find what is missing |
 | [Print zones](skills/print-zones/SKILL.md) | Price, limit, hide and copy the places for logos and texts |
-| [Fabrics](skills/fabrics/SKILL.md) | Add fabrics with composition, weight, price and products |
+| [Fabrics](skills/fabrics/SKILL.md) | Add fabrics with a picture, composition, weight, price and products |
+| [Brand logos](skills/brand-logos/SKILL.md) | Put your own logo on products, in light, dark and recolorable versions |
 | [Color zones](skills/color-zones/SKILL.md) | Name the parts of a garment customers can recolor, and their colors |
 | [Pattern management](skills/pattern-management/SKILL.md) | Add repeating SVG artwork and choose its products |
 | [Design management](skills/design-management/SKILL.md) | Add SVG designs that customers can recolor, with price and products |
+| [Shop settings](skills/shop-settings/SKILL.md) | Set currency, VAT, language, colors, layout and features |
 
 ## What an assistant can and cannot do
 
 - **It changes your live workspace.** Ask for a preview first when you are not sure. One request can lead to several saves.
-- **It hides rather than deletes.** The one thing an assistant that signed in can delete is a product that nothing uses. With these tools, only an API key that you allow to delete can also remove palettes, empty categories and unused fonts, patterns and designs. Colors, color zones, print zones and fabrics are never deleted.
+- **It hides rather than deletes.** The one thing an assistant that signed in can delete is a product that nothing uses. With these tools, only an API key that you allow to delete can also remove palettes, empty categories and unused fonts, patterns and designs. Colors, color zones, print zones, fabrics and brand logos are never deleted.
 - **It can change prices that customers see.** The skills show you the old and the new prices first and wait for your yes.
-- **It cannot add product photos, 3D models or fabric pictures**, place new print zones, remove sizes, upload font files, or change category images and sort order. Use the dashboard for these.
+- **It can change shop settings only if you allow that separately**, because currency and VAT change what customers pay. It shows you the old and the new values first.
+- **It cannot place new print zones**, make places for logos, remove sizes, upload font files, or change category images and sort order. Use the dashboard for these.
 - **It cannot see quotes, orders or customers.**
 
 Never share API keys, upload links or customer data in a chat or an issue.
