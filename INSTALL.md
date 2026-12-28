@@ -1,24 +1,47 @@
-# Install Konfiwear for Claude
+# Install Konfiwear
 
-| Where you work | What to install |
+| Where you work | What to do |
 | --- | --- |
-| Claude web or Desktop | [Custom connector and six skills](docs/claude.md#claude-web-and-desktop) |
-| Claude Code | [GitHub marketplace plugin](docs/claude.md#claude-code) with the server connection included |
-| ChatGPT | [Coming soon](docs/chatgpt.md) |
+| Claude web, Desktop or phone | [Add the connector](docs/claude.md#claude-web-and-desktop), then upload the skills if you want them |
+| Claude Code | [Install the plugin](docs/claude.md#claude-code). It includes the connection and the skills |
+| ChatGPT | [Add the server](docs/chatgpt.md) |
+| Cursor and other assistants | [Connect with an API key](#connect-with-an-api-key) |
 
-## Get a workspace key
+You need a Konfiwear workspace. On hosted plans, it must be on Pro or Enterprise.
 
-1. Open the intended Konfiwear workspace. On hosted plans you need Pro or Enterprise with API access. The deployment must have MCP enabled.
-2. As a workspace owner, open **Settings → API keys → Connect an AI assistant**. Check the address against the one in [the Claude guide](docs/claude.md). If the card is missing, see [troubleshooting](docs/troubleshooting.md).
-3. Select **Create key for an assistant**. The preset grants read and write access to colors (including palettes), categories and fonts for 90 days. Reduce permissions for narrower tasks. For a read-only trial, use a standard key with just the relevant read scopes.
-4. Save the key in a password manager when shown. Choose one connection method above. Enter the key only in the protected setup field. Never paste it into a prompt, terminal command, repository or screenshot.
+## Connect by signing in
+
+Claude, Claude Code and ChatGPT connect this way. There is no key to copy or keep.
+
+1. Add the server in your assistant. The guides above show where.
+2. A Konfiwear page opens in your browser. Sign in the way you always do.
+3. Choose the workspace, and **Read and change** or **Read only**. For a first look, choose **Read only**.
+4. Press **Allow**.
+
+One connection is for one workspace. The assistant can never do more than you can, and its access changes when your role does. An assistant connected this way cannot delete anything.
+
+## Connect with an API key
+
+Use a key for Cursor and other assistants, when several people share one connection, or when the assistant may [delete unused items](docs/tools.md#deleting).
+
+1. As a workspace owner, open **Settings → API and MCP** and press **Connect**. Pick your assistant. If it can also sign in, choose **With an API key** first. Then press **Create key**. With this key an assistant can read and change what the tools cover, and cannot delete. It expires in 90 days.
+2. Save the key in a password manager. It is shown once.
+3. Follow the setup in the same window. It holds the server address and the header name `x-api-key`.
+
+To let an assistant delete, create a key under **API keys** instead. Start from **AI assistant** and choose **Change and delete** only for the areas you want to clean up.
+
+Whoever holds a key can also use it in the Konfiwear REST API, where it can delete patterns and designs. Enter it only in the settings of your assistant. Never paste it into a chat, a repository or a screenshot.
 
 ## Verify the connection
 
-Start a fresh conversation and ask the following.
+Start a new conversation and ask the following.
 
-> Use get_workspace_setup. Show the workspace name, counts and missing areas. Do not write anything.
+> Use get_workspace_setup. Show the workspace name, counts and missing areas. Do not change anything.
 
-Check the workspace name against the dashboard. A missing count means the key cannot see that area. A zero count means the area is empty. If anything is unexpected, stop and [check the connection](docs/troubleshooting.md).
+Check the workspace name against the dashboard. An area that is not listed is one the assistant cannot see. A zero means the area is empty. If something is not as expected, stop and [check the connection](docs/troubleshooting.md).
 
-Try the [sample workspace](examples/README.md) only after confirming the destination. To disconnect, remove the connector or disable the plugin and revoke the key in Konfiwear.
+Try the [sample workspace](examples/README.md) in a test workspace only.
+
+## Disconnect
+
+Remove the connector or the plugin in your assistant. Then, in the Konfiwear settings, open your profile and press **Disconnect** next to it. Whoever manages the API keys finds all connections and keys under **Settings → API and MCP**. Access ends at once.

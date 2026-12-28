@@ -1,0 +1,200 @@
+[
+  {
+    "name": "get_workspace_setup",
+    "title": "Get workspace setup",
+    "kind": "read",
+    "scopes": [
+      "read:colors",
+      "read:categories",
+      "read:fonts",
+      "read:patterns",
+      "read:designs"
+    ]
+  },
+  {
+    "name": "list_colors",
+    "title": "List colors",
+    "kind": "read",
+    "scopes": [
+      "read:colors"
+    ]
+  },
+  {
+    "name": "save_colors",
+    "title": "Save colors",
+    "kind": "write",
+    "scopes": [
+      "write:colors"
+    ]
+  },
+  {
+    "name": "list_palettes",
+    "title": "List palettes",
+    "kind": "read",
+    "scopes": [
+      "read:colors"
+    ]
+  },
+  {
+    "name": "save_palette",
+    "title": "Save palette",
+    "kind": "write",
+    "scopes": [
+      "write:colors"
+    ]
+  },
+  {
+    "name": "delete_palettes",
+    "title": "Delete palettes",
+    "kind": "write",
+    "scopes": [
+      "delete:colors"
+    ]
+  },
+  {
+    "name": "list_categories",
+    "title": "List categories",
+    "kind": "read",
+    "scopes": [
+      "read:categories"
+    ]
+  },
+  {
+    "name": "save_categories",
+    "title": "Save categories",
+    "kind": "write",
+    "scopes": [
+      "write:categories"
+    ]
+  },
+  {
+    "name": "update_category",
+    "title": "Update category",
+    "kind": "write",
+    "scopes": [
+      "write:categories"
+    ]
+  },
+  {
+    "name": "delete_categories",
+    "title": "Delete categories",
+    "kind": "write",
+    "scopes": [
+      "delete:categories"
+    ]
+  },
+  {
+    "name": "list_fonts",
+    "title": "List fonts",
+    "kind": "read",
+    "scopes": [
+      "read:fonts"
+    ]
+  },
+  {
+    "name": "search_google_fonts",
+    "title": "Search Google Fonts",
+    "kind": "read",
+    "scopes": [
+      "read:fonts"
+    ]
+  },
+  {
+    "name": "save_fonts",
+    "title": "Save fonts",
+    "kind": "write",
+    "scopes": [
+      "write:fonts"
+    ]
+  },
+  {
+    "name": "delete_fonts",
+    "title": "Delete fonts",
+    "kind": "write",
+    "scopes": [
+      "delete:fonts"
+    ]
+  },
+  {
+    "name": "list_products",
+    "title": "List products",
+    "kind": "read",
+    "scopes": [
+      "read:products"
+    ]
+  },
+  {
+    "name": "create_artwork_upload",
+    "title": "Create artwork upload link",
+    "kind": "read",
+    "scopes": [
+      "write:patterns",
+      "write:designs"
+    ]
+  },
+  {
+    "name": "list_artwork_uploads",
+    "title": "List uploaded artwork",
+    "kind": "read",
+    "scopes": [
+      "write:patterns",
+      "write:designs"
+    ]
+  },
+  {
+    "name": "list_patterns",
+    "title": "List patterns",
+    "kind": "read",
+    "scopes": [
+      "read:patterns"
+    ]
+  },
+  {
+    "name": "save_patterns",
+    "title": "Save patterns",
+    "kind": "write",
+    "scopes": [
+      "write:patterns"
+    ]
+  },
+  {
+    "name": "delete_patterns",
+    "title": "Delete patterns",
+    "kind": "write",
+    "scopes": [
+      "delete:patterns"
+    ]
+  },
+  {
+    "name": "list_design_zones",
+    "title": "List design zones",
+    "kind": "read",
+    "scopes": [
+      "read:designs"
+    ]
+  },
+  {
+    "name": "list_designs",
+    "title": "List designs",
+    "kind": "read",
+    "scopes": [
+      "read:designs"
+    ]
+  },
+  {
+    "name": "save_designs",
+    "title": "Save designs",
+    "kind": "write",
+    "scopes": [
+      "write:designs"
+    ]
+  },
+  {
+    "name": "delete_designs",
+    "title": "Delete designs",
+    "kind": "write",
+    "scopes": [
+      "delete:designs"
+    ]
+  }
+]

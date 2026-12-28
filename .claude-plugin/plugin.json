@@ -1,21 +1,12 @@
 {
   "name": "konfiwear",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "license": "Apache-2.0",
-  "description": "Set up a Konfiwear workspace with brand colors, ordered palettes, category trees and Google Fonts.",
+  "description": "Set up a Konfiwear workspace with brand colors, palettes, categories, Google Fonts, patterns and designs.",
   "author": { "name": "Konfiwear", "url": "https://konfiwear.com" },
   "homepage": "https://github.com/konfigear-team/konfiwear-plugin",
   "repository": "https://github.com/konfigear-team/konfiwear-plugin",
   "privacyPolicyUrl": "https://konfiwear.com/privacy-policy",
   "termsOfServiceUrl": "https://konfiwear.com/terms-of-service",
-  "keywords": ["konfiwear", "apparel", "workspace", "mcp"],
-  "userConfig": {
-    "workspace_key": {
-      "type": "string",
-      "title": "Konfiwear workspace API key",
-      "description": "Use a standard key from your workspace under Settings > API keys. Only enter it in this protected field.",
-      "required": true,
-      "sensitive": true
-    }
-  }
+  "keywords": ["konfiwear", "apparel", "workspace", "mcp"]
 }

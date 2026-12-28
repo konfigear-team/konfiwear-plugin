@@ -1,6 +1,6 @@
 ---
 name: category-management
-description: Create Konfiwear product and asset category trees, move or rename branches, assign category codes, or review the effect of hiding and showing descendants.
+description: Create Konfiwear product and asset category trees, move or rename branches, assign category codes, review the effect of hiding and showing descendants, or delete empty categories.
 ---
 
 # Manage a category tree
@@ -17,4 +17,8 @@ Show the list before changing more than 20 items. For a preview, stop before wri
 {"categories":[{"path":["Football","Home shirts"],"code":"FBHOME"}]}
 ```
 
-Re-list the tree after a move, visibility change or partial failure. Check paths and children before continuing. Use the dashboard for images, deletion or global ordering.
+Re-list the tree after a move, visibility change or partial failure. Check paths and children before continuing. Report every category in `alsoChanged`. Use the dashboard for images or the order of the list.
+
+## Delete empty categories
+
+A category is empty when its `totalCount` in `list_categories` is 0. List the exact paths, say that a deletion cannot be undone, and wait for a clear yes. Then call `delete_categories` with up to 100 ids. To remove a parent with its empty subcategories, send all their ids in one call. Report what was skipped and why. For a category in use, or a connection that may not delete, offer to hide it with `enabled: false`.

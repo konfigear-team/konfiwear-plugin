@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0
+
+- **Sign in instead of entering a key.** The Claude Code plugin now connects by signing in to Konfiwear. If you used version 1.0, enter `/mcp` once and sign in. [An API key](INSTALL.md#connect-with-an-api-key) still works for other assistants.
+- **ChatGPT works**, on ChatGPT Business, Enterprise and Edu. See the [guide](docs/chatgpt.md).
+- Added skills for patterns and designs, including uploading SVG artwork through a link.
+- Documented all 24 tools. New since 1.0: patterns, designs, products (read only), and artwork uploads.
+- Deleting is new and needs an API key created with **Change and delete**. Keys made for version 1.0, and assistants that signed in, cannot delete with these tools.
+- Palettes can now be hidden. Categories and fonts show how much they are used.
+- The release check now compares the docs and skills with the tool list of the server.
+
 ## 1.0.2
 
 - Replaced the template icon with the official Konfiwear shirt mark in Claude Code and the Claude upload package.

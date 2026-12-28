@@ -1,9 +1,19 @@
-# ChatGPT · Coming soon
+# Connect ChatGPT
 
-Konfiwear v1.0 uses a workspace API key. ChatGPT cannot send that custom key to a remote MCP server. The Claude package is for Claude only.
+ChatGPT connects by signing in. It needs ChatGPT Business, Enterprise or Edu, on the web.
 
-ChatGPT support will follow OAuth 2.1 integration. The planned experience is to sign in to Konfiwear, choose a workspace, review permissions and approve access. There is no installation step or release date yet.
+1. In ChatGPT, open **Plugins** and add a custom MCP server.
+2. Enter the server address `https://konfiwear.com/api/mcp` and choose **OAuth**.
+3. [Sign in and allow access](../INSTALL.md#connect-by-signing-in).
+4. Start a new chat and [verify the connection](../INSTALL.md#verify-the-connection).
 
-Never paste a Konfiwear API key into ChatGPT. For now, [connect Claude](../INSTALL.md) or manage assets in the Konfiwear dashboard.
+An admin or owner of the ChatGPT workspace adds the server. On Enterprise and Edu, members they allow can add it too.
 
-[OpenAI authentication requirements](https://developers.openai.com/plugins/build/auth) · [Release history](../CHANGELOG.md)
+## Good to know
+
+- ChatGPT cannot connect with a Konfiwear API key. Never paste a key into a chat.
+- ChatGPT cannot delete anything in Konfiwear. It can hide items.
+- The skills in this repository are packaged for Claude. In ChatGPT, use the [example prompts](../examples/README.md).
+- When Konfiwear gets new tools, an admin refreshes the tool list in the workspace settings of ChatGPT. For tools in a new area, connect again as well.
+
+[Troubleshooting](troubleshooting.md) · [All tools](tools.md)

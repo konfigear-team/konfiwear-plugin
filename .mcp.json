@@ -2,10 +2,7 @@
   "mcpServers": {
     "konfiwear": {
       "type": "http",
-      "url": "https://konfiwear.com/api/mcp",
-      "headers": {
-        "x-api-key": "${user_config.workspace_key}"
-      }
+      "url": "https://konfiwear.com/api/mcp"
     }
   }
 }
