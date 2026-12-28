@@ -9,8 +9,11 @@
 | "Your role does not allow this" | Ask an owner of the workspace to change your role. |
 | "This connection was not given access to this" | It was connected as **Read only**, or before the tool existed. Disconnect it and connect again with **Read and change**. |
 | "An assistant connected by signing in cannot delete this" | Signing in allows deleting unused products only. Delete it in the dashboard, or use [an API key that can delete](../INSTALL.md#connect-with-an-api-key). |
-| An assistant can read products but not save or delete them | It was connected before this was possible. Connect it again with **Read and change**, then disconnect the earlier connection if it is still listed. |
+| An assistant cannot save or delete products, or does not see print zones and fabrics | It was connected before this was possible. Connect it again with **Read and change**, then disconnect the earlier connection if it is still listed. |
 | A new product is not in the shop | New products are hidden. Ask the assistant to show it. |
+| A new print zone cannot be added | Place it on a product in the Product Studio. The assistant can then copy it to similar products. |
+| A print zone cannot be shown or copied | The plan limits how many can be enabled. Hide the ones you do not need, also those on no product. |
+| A new fabric is not in the shop | New fabrics are hidden. Add its picture in the dashboard, then ask the assistant to show it. |
 | A size cannot be removed | Sizes are only added here. Remove one in the dashboard. |
 | "This API key needs the scope…" | Ask an owner for a new key with that area. |
 | ChatGPT does not show a new tool | An admin refreshes the tool list in the workspace settings of ChatGPT. |
@@ -25,7 +28,7 @@
 | A palette is missing colors | Save the missing colors first, then send the full list. New palettes need a plan with custom colors. |
 | A font cannot be added | Search Google Fonts again and use the exact family. Upload your own font files in the dashboard. |
 | "Another change to this workspace is still running" | Wait a moment, then try again. |
-| Some products failed and others were saved | Each product is saved for itself. Fix what `problems` names and send those again. |
+| Some products or print zones failed and others were saved | Each one is saved for itself. Fix what `problems` names and send those again. |
 | A save failed or timed out | List the items first. Repeat only what is missing. |
 
 For support, send the tool name, the time, the plugin version and the error. Remove keys and private details first.

@@ -9,7 +9,9 @@
       "read:fonts",
       "read:patterns",
       "read:designs",
-      "read:products"
+      "read:products",
+      "read:graphics",
+      "read:fabrics"
     ]
   },
   {
@@ -138,6 +140,48 @@
     "kind": "write",
     "scopes": [
       "delete:products"
+    ]
+  },
+  {
+    "name": "list_print_zones",
+    "title": "List print zones",
+    "kind": "read",
+    "scopes": [
+      "read:graphics"
+    ]
+  },
+  {
+    "name": "save_print_zones",
+    "title": "Save print zones",
+    "kind": "write",
+    "scopes": [
+      "write:graphics"
+    ]
+  },
+  {
+    "name": "copy_print_zones",
+    "title": "Copy print zones",
+    "kind": "write",
+    "scopes": [
+      "write:graphics",
+      "write:products"
+    ],
+    "requiresAll": true
+  },
+  {
+    "name": "list_fabrics",
+    "title": "List fabrics",
+    "kind": "read",
+    "scopes": [
+      "read:fabrics"
+    ]
+  },
+  {
+    "name": "save_fabrics",
+    "title": "Save fabrics",
+    "kind": "write",
+    "scopes": [
+      "write:fabrics"
     ]
   },
   {

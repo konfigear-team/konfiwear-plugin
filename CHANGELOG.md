@@ -4,9 +4,12 @@
 
 - **Products can be added and changed**: name, description, categories, quantity prices, sizes and visibility. New products stay hidden until you show them.
 - Color zones can be added and changed, with their first color and the colors customers can choose.
+- Print zones can be listed, changed and copied from one product to others: price, products, visibility and what customers may change. New ones are still placed in the dashboard.
+- Fabrics can be added and changed, with composition, weight, price and products. New fabrics stay hidden until you show them.
 - **An assistant that signed in with Read and change can delete products** that no quote, saved design or cart uses. An API key can do it if you create it with **Change and delete** for products.
 - `get_workspace_setup` now lists the next steps until the shop can take a quote.
-- Added skills for products and color zones. All 27 tools are documented.
+- **Connect again to use print zones and fabrics.** A connection or an API key made before keeps the access it had.
+- Added skills for products, color zones, print zones and fabrics. All 32 tools are documented.
 
 ## 1.1.0
 

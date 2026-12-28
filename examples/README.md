@@ -30,6 +30,9 @@ Repeat the preview. It should propose no additional changes. In the file, only `
 - “What is still missing before my shop can take a quote?”
 - “Which products have no price? Make a list I can fill in.”
 - “Raise the price of Harbor home shirt to 47 per piece. Show me the old and the new prices first.”
+- “Which print zones does Harbor home shirt have, and what does each one cost?”
+- “Copy the print zones of Harbor home shirt to Harbor away shirt.”
+- “Here is the list of our mill. Preview it as fabrics and tell me which data is missing.”
 - “Customers may choose only Navy and Chalk for the sleeves.”
 - “I have six SVG kit designs. Give me an upload link, then tell me which color zones each file lacks.”
 - “Which patterns are hidden, and on which products are the others offered?”

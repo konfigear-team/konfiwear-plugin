@@ -30,7 +30,7 @@ Use a key for Cursor and other assistants, when several people share one connect
 
 To let an assistant delete, create a key under **API keys** instead. Start from **AI assistant** and choose **Change and delete** only for the areas you want to clean up.
 
-Whoever holds a key can also use it in the Konfiwear REST API, where it can delete products, patterns and designs. Enter it only in the settings of your assistant. Never paste it into a chat, a repository or a screenshot.
+Whoever holds a key can also use it in the Konfiwear REST API, where it can delete products, patterns, designs and the graphics of the library. Enter it only in the settings of your assistant. Never paste it into a chat, a repository or a screenshot.
 
 ## Verify the connection
 

@@ -6,7 +6,7 @@ The scope says what an API key needs. A `write` scope includes `read` for the sa
 
 | Tool | Scope | What it does |
 | --- | --- | --- |
-| `get_workspace_setup` | Any of `read:colors`, `read:categories`, `read:fonts`, `read:patterns`, `read:designs`, `read:products` | The workspace name, the shop link, the number of items per area, the empty areas in `missing`, and `nextSteps`: what to do next, why, and with which tool or dashboard page. |
+| `get_workspace_setup` | Any of `read:colors`, `read:categories`, `read:fonts`, `read:patterns`, `read:designs`, `read:products`, `read:graphics`, `read:fabrics` | The workspace name, the shop link, the number of items per area, the empty areas in `missing`, and `nextSteps`: what to do next, why, and with which tool or dashboard page. |
 | `list_colors` | `read:colors` | Colors with hex, Pantone, CMYK and visibility. `enabled` lists only visible or only hidden ones. |
 | `save_colors` | `write:colors` | Creates or updates 1–200 colors. |
 | `list_palettes` | `read:colors` | Palettes with their colors in order. |
@@ -23,6 +23,11 @@ The scope says what an API key needs. A `write` scope includes `read` for the sa
 | `list_products` | `read:products` | Products with categories, prices, sizes, visibility and what each one still needs in `missing`, 100 at a time. `search` finds a part of the name or code; `missing` lists only the products that need it. |
 | `save_products` | `write:products` | Creates or updates 1–50 products. |
 | `delete_products` | `delete:products` | Deletes 1–100 products that nothing uses. |
+| `list_print_zones` | `read:graphics` | Print zones, the places for a logo or a text, with type, size, price, limits, visibility and where they show, 100 at a time. |
+| `save_print_zones` | `write:graphics` | Changes 1–50 print zones. |
+| `copy_print_zones` | Both `write:graphics` and `write:products` | Copies the print zones of one product to 1–20 others. |
+| `list_fabrics` | `read:fabrics` | Fabrics with composition, weight, price, visibility and products, 100 at a time. |
+| `save_fabrics` | `write:fabrics` | Creates or updates 1–50 fabrics. |
 | `create_artwork_upload` | Any of `write:patterns`, `write:designs` | A link where the user uploads up to 20 SVG files. It works for 30 minutes. |
 | `list_artwork_uploads` | Any of `write:patterns`, `write:designs` | The files uploaded through that link that are not saved yet. |
 | `list_patterns` | `read:patterns` | Patterns with their image, visibility and products. |
@@ -34,11 +39,11 @@ The scope says what an API key needs. A `write` scope includes `read` for the sa
 | `save_designs` | `write:designs` | Creates or updates 1–20 designs. |
 | `delete_designs` | `delete:designs` | Deletes 1–100 designs that nothing uses. |
 
-Product photos, 3D models, print zones and fabrics are set up in the dashboard.
+Product photos, 3D models, new print zones and fabric pictures are added in the dashboard. In the settings of an API key, print zones belong to the area **Graphics and print zones**.
 
 ## Saving
 
-A field that is left out keeps its value. Sending the same call again changes nothing, except for a new pattern or design: the repeat is refused, because the name now exists. Letter case does not matter when items are matched, except for the key of a color zone.
+A field that is left out keeps its value. Sending the same call again changes nothing, except for a new pattern, design or fabric: the repeat is refused, because the name now exists. Letter case does not matter when items are matched, except for the key of a color zone.
 
 | Item | How it is matched | Needed for a new one | Other fields |
 | --- | --- | --- | --- |
@@ -48,29 +53,36 @@ A field that is left out keeps its value. Sending the same call again changes no
 | Category, one | `id` | Not possible | `name`, `parentId` (null moves to the top), `code`, `enabled` |
 | Font | `family` | `family`, exactly as `search_google_fonts` returns it | `name`, `previewText` (null clears), `enabled` |
 | Product | `code`, which only the dashboard can change | `code` (letters, numbers, hyphens, underscores), `name` | `description` (null clears), `categories`, `priceTiers`, `sizes`, `enabled` |
+| Print zone | `id` | Not possible | `name`, `price`, `printMethod`, `enabled`, `productIds`, `categoryIds`, `designIds`, `limits`, `version` |
+| Fabric | `id` | `name` | `composition`, `weightGsm`, `construction`, `finish`, `supplierRef`, `careInstructions` (null clears each), `certifications`, `price`, `enabled`, `productRule`, `productIds` |
 | Color zone | `key` | `key`, `label` | `aliases`, `defaultColor`, `allowedColors`, `is3d`, `garmentPart` (null clears), `solidOnly` |
 | Pattern | `id` | `name` and artwork | `enabled`, `productRule`, `productIds` |
 | Design | `id` | `name`. Without artwork it stays hidden | `description`, `tag` (null clears), `price`, `enabled`, `productRule`, `productIds` |
 
-To change a pattern or design, send its `id`.
+To change a pattern, design, print zone or fabric, send its `id`.
 
-**New items are visible at once** unless you send `enabled: false`. Products are the exception: a new one is hidden until you send `enabled: true`. A new pattern or design is offered on every product, and a new design has price 0, unless you say otherwise.
+**New items are visible at once** unless you send `enabled: false`. Products and fabrics are the exception: a new one is hidden until you send `enabled: true`. A new pattern, design or fabric is offered on every product, and a new design or fabric has price 0, unless you say otherwise.
 
 ### Changes worth previewing
 
 - **Print colors.** CMYK is what gets printed. Use only values the user supplied. To change the hex of a color with a CMYK recipe, send the recipe too: the same one, a new one, or null to remove it.
 - **Prices.** `priceTiers` replaces the whole price list: up to 10 steps with `min`, `max` (null for no upper limit) and `pricePerUnit`, the net price of one piece. An empty list removes the prices. Before changing the prices of a visible product, show the old and the new ones and wait for a yes. The answer holds the old ones in `previousPriceTiers`. A new price also goes to linked WooCommerce products and to Shopify products that Konfiwear created; Shopify gets the price of the first step only.
+- **Prices of print zones and fabrics.** Both are added to the price of each piece: that of a print zone for every zone the customer uses, that of a fabric once. Show the old and the new price first when customers see it.
+- **Places of a print zone.** `productIds`, `categoryIds` and `designIds` each replace the whole list, and taking a zone off a product deletes its size corrections there. Send the `version` from the list, so that a change made in between is not overwritten. Products and categories also need `write:products`, designs `write:designs`, and `categoryIds` also `read:categories`.
+- **Copying print zones.** Send a new random UUID as `requestId`, and the same one when you repeat a call. A product that already has print zones is skipped unless you send `addToExisting: true`.
 - **Categories of a product.** `categories` replaces the whole list. Name each one by its path or `id`.
 - **Allowed colors of a zone.** `allowedColors` replaces the whole list, and an empty list allows every color.
 - **Palette order.** `colors` replaces the whole list. Leave it out to change only the name or description.
 - **Category visibility.** Hiding or showing a category does the same to everything below it, also to what was hidden before.
-- **Products of a pattern or design.** `productRule` is `all`, `include` (only `productIds`) or `exclude` (all but `productIds`). `productIds` replaces the whole list, up to 200 products. `all` clears the stored list. Switching between `include` and `exclude` without `productIds` keeps the list, which then means the opposite.
+- **Products of a pattern, design or fabric.** `productRule` is `all`, `include` (only `productIds`) or `exclude` (all but `productIds`). `productIds` replaces the whole list, up to 200 products. `all` clears the stored list. Switching between `include` and `exclude` without `productIds` keeps the list, which then means the opposite.
 - **Hiding a pattern or design.** It is then also missing when someone opens an old quote or saved design that uses it.
+- **Hiding a print zone or taking it off a product.** When someone opens an old quote or saved design with a logo or text in that zone, it is no longer on the garment, and a logo there can keep them from saving or sending the design. Submitted quotes keep their picture and price. Without the size corrections of the product, new print files for earlier quotes can have the logo at another size or place.
+- **Hiding a fabric or taking it off a product.** Quotes keep it, but a customer who opens such a quote or a saved design in the shop again gets another fabric.
 - **Large changes.** Show the list before saving more than 20 items. Send all new color zones in one call, because each call with a new zone makes the pictures of all designs again.
 
 `sizes` of a product are only added. A size that is left out stays, and sizes are removed in the dashboard. Color zones that are left out stay too.
 
-`save_products` checks the whole call first, then saves each product for itself: look at the `status` of each one and at `problems`.
+`save_products` and `save_print_zones` check the whole call first, then save each item for itself: look at the `status` of each one and at `problems`.
 
 Read the `warnings` in an answer and pass them on. The change is saved, but something about it may surprise the user.
 
@@ -94,10 +106,10 @@ An assistant that signed in with **Read and change** can delete products that no
 
 - A deletion cannot be undone. Show the user the exact names and wait for their yes.
 - What is in use is skipped, with the reason. Offer to hide it instead. Palettes are the exception: they are deleted even when customers can see them.
-- These scopes are for the tools here. In the Konfiwear REST API, `write:products`, `write:patterns` and `write:designs` already allow deleting, so keep every key safe.
+- These scopes are for the tools here. In the Konfiwear REST API, `write:products`, `write:patterns`, `write:designs` and `write:graphics` already allow deleting (`write:graphics` only graphics of the library, not print zones), so keep every key safe.
 - A product, pattern or design counts as used when a quote, saved design or cart has it. The default product and default designs are never deleted.
 - A deleted product leaves the shop and the dashboard, and a Shopify listing that Konfiwear created is removed too. Links to WooCommerce and Wix end, but the products there stay. Its code can be used again.
-- Colors cannot be deleted, only hidden. Color zones and sizes are removed in the dashboard.
+- Colors, print zones and fabrics cannot be deleted with these tools, only hidden. Color zones and sizes are removed in the dashboard.
 - Text in artwork counts as using a font. If a file cannot be read, unused fonts are skipped too.
 - A hidden font is also left out of print files made from then on.
 
@@ -105,6 +117,6 @@ An assistant that signed in with **Read and change** can delete products that no
 
 Send `POST` requests to `https://konfiwear.com/api/mcp` over MCP Streamable HTTP, with the key in `x-api-key`. Send one JSON-RPC message per request, up to 512 KB, with `Content-Type: application/json` and `Accept: application/json, text/event-stream`.
 
-Check `isError` also when the status is 200. If a call is wrong, nothing is saved. A `save_products` call can save some products and report others as failed. After a failure on our side, part of it may be saved, so list the items before you try again.
+Check `isError` also when the status is 200. If a call is wrong, nothing is saved. A `save_products`, `save_print_zones` or `copy_print_zones` call can save some items and report others as failed. After a failure on our side, part of it may be saved, so list the items before you try again.
 
 [Sample arguments](../examples/harbor.json) · [Troubleshooting](troubleshooting.md)
