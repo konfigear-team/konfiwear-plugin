@@ -2,11 +2,11 @@
 
 One connection is for one workspace, so no tool takes an account ID. Start with `get_workspace_setup`.
 
-The scope says what an API key needs. A `write` scope includes `read` for the same area. No `write` scope includes `delete`. With **Read and change**, an assistant that signed in can use every tool your role allows, except those that delete.
+The scope says what an API key needs. A `write` scope includes `read` for the same area. No `write` scope includes `delete`. With **Read and change**, an assistant that signed in can use every tool your role allows. Of those that delete, it can use only `delete_products`.
 
 | Tool | Scope | What it does |
 | --- | --- | --- |
-| `get_workspace_setup` | Any of `read:colors`, `read:categories`, `read:fonts`, `read:patterns`, `read:designs` | The workspace name, the total and visible number of items per area, and the empty areas in `missing`. |
+| `get_workspace_setup` | Any of `read:colors`, `read:categories`, `read:fonts`, `read:patterns`, `read:designs`, `read:products` | The workspace name, the shop link, the number of items per area, the empty areas in `missing`, and `nextSteps`: what to do next, why, and with which tool or dashboard page. |
 | `list_colors` | `read:colors` | Colors with hex, Pantone, CMYK and visibility. `enabled` lists only visible or only hidden ones. |
 | `save_colors` | `write:colors` | Creates or updates 1–200 colors. |
 | `list_palettes` | `read:colors` | Palettes with their colors in order. |
@@ -20,22 +20,25 @@ The scope says what an API key needs. A `write` scope includes `read` for the sa
 | `search_google_fonts` | `read:fonts` | Up to 20 Google Fonts families whose name contains a query of 2–100 characters. |
 | `save_fonts` | `write:fonts` | Adds Google Fonts or changes 1–50 fonts. |
 | `delete_fonts` | `delete:fonts` | Deletes 1–50 fonts that nothing uses. |
-| `list_products` | `read:products` | Products with name, code and visibility, 100 at a time. `search` finds a part of the name or code. |
+| `list_products` | `read:products` | Products with categories, prices, sizes, visibility and what each one still needs in `missing`, 100 at a time. `search` finds a part of the name or code; `missing` lists only the products that need it. |
+| `save_products` | `write:products` | Creates or updates 1–50 products. |
+| `delete_products` | `delete:products` | Deletes 1–100 products that nothing uses. |
 | `create_artwork_upload` | Any of `write:patterns`, `write:designs` | A link where the user uploads up to 20 SVG files. It works for 30 minutes. |
 | `list_artwork_uploads` | Any of `write:patterns`, `write:designs` | The files uploaded through that link that are not saved yet. |
 | `list_patterns` | `read:patterns` | Patterns with their image, visibility and products. |
 | `save_patterns` | `write:patterns` | Creates or updates 1–20 patterns. |
 | `delete_patterns` | `delete:patterns` | Deletes 1–100 patterns that nothing uses. |
-| `list_design_zones` | `read:designs` | The color zones: the parts of a design that customers can recolor. |
+| `list_design_zones` | Any of `read:designs`, `read:colors` | The color zones: the parts of a design that customers can recolor, with the colors each one allows. |
+| `save_color_zones` | `write:colors` | Creates or updates 1–50 color zones. |
 | `list_designs` | `read:designs` | Designs with tag, price, visibility and products, 100 at a time. |
 | `save_designs` | `write:designs` | Creates or updates 1–20 designs. |
 | `delete_designs` | `delete:designs` | Deletes 1–100 designs that nothing uses. |
 
-Products and color zones can be read here and are changed in the dashboard.
+Product photos, 3D models, print zones and fabrics are set up in the dashboard.
 
 ## Saving
 
-A field that is left out keeps its value. Sending the same call again changes nothing, except for a new pattern or design: the repeat is refused, because the name now exists. Letter case does not matter when items are matched.
+A field that is left out keeps its value. Sending the same call again changes nothing, except for a new pattern or design: the repeat is refused, because the name now exists. Letter case does not matter when items are matched, except for the key of a color zone.
 
 | Item | How it is matched | Needed for a new one | Other fields |
 | --- | --- | --- | --- |
@@ -44,21 +47,30 @@ A field that is left out keeps its value. Sending the same call again changes no
 | Category, by path | `path` of 1–5 names | `path`. Missing parents are created | `code` (1–10 letters or digits, null clears), `enabled` |
 | Category, one | `id` | Not possible | `name`, `parentId` (null moves to the top), `code`, `enabled` |
 | Font | `family` | `family`, exactly as `search_google_fonts` returns it | `name`, `previewText` (null clears), `enabled` |
+| Product | `code`, which only the dashboard can change | `code` (letters, numbers, hyphens, underscores), `name` | `description` (null clears), `categories`, `priceTiers`, `sizes`, `enabled` |
+| Color zone | `key` | `key`, `label` | `aliases`, `defaultColor`, `allowedColors`, `is3d`, `garmentPart` (null clears), `solidOnly` |
 | Pattern | `id` | `name` and artwork | `enabled`, `productRule`, `productIds` |
 | Design | `id` | `name`. Without artwork it stays hidden | `description`, `tag` (null clears), `price`, `enabled`, `productRule`, `productIds` |
 
 To change a pattern or design, send its `id`.
 
-**New items are visible at once** unless you send `enabled: false`. A new pattern or design is offered on every product, and a new design has price 0, unless you say otherwise.
+**New items are visible at once** unless you send `enabled: false`. Products are the exception: a new one is hidden until you send `enabled: true`. A new pattern or design is offered on every product, and a new design has price 0, unless you say otherwise.
 
 ### Changes worth previewing
 
 - **Print colors.** CMYK is what gets printed. Use only values the user supplied. To change the hex of a color with a CMYK recipe, send the recipe too: the same one, a new one, or null to remove it.
+- **Prices.** `priceTiers` replaces the whole price list: up to 10 steps with `min`, `max` (null for no upper limit) and `pricePerUnit`, the net price of one piece. An empty list removes the prices. Before changing the prices of a visible product, show the old and the new ones and wait for a yes. The answer holds the old ones in `previousPriceTiers`. A new price also goes to linked WooCommerce products and to Shopify products that Konfiwear created; Shopify gets the price of the first step only.
+- **Categories of a product.** `categories` replaces the whole list. Name each one by its path or `id`.
+- **Allowed colors of a zone.** `allowedColors` replaces the whole list, and an empty list allows every color.
 - **Palette order.** `colors` replaces the whole list. Leave it out to change only the name or description.
 - **Category visibility.** Hiding or showing a category does the same to everything below it, also to what was hidden before.
 - **Products of a pattern or design.** `productRule` is `all`, `include` (only `productIds`) or `exclude` (all but `productIds`). `productIds` replaces the whole list, up to 200 products. `all` clears the stored list. Switching between `include` and `exclude` without `productIds` keeps the list, which then means the opposite.
 - **Hiding a pattern or design.** It is then also missing when someone opens an old quote or saved design that uses it.
-- **Large changes.** Show the list before saving more than 20 items.
+- **Large changes.** Show the list before saving more than 20 items. Send all new color zones in one call, because each call with a new zone makes the pictures of all designs again.
+
+`sizes` of a product are only added. A size that is left out stays, and sizes are removed in the dashboard. Color zones that are left out stay too.
+
+`save_products` checks the whole call first, then saves each product for itself: look at the `status` of each one and at `problems`.
 
 Read the `warnings` in an answer and pass them on. The change is saved, but something about it may surprise the user.
 
@@ -78,12 +90,14 @@ In a **design**, give each part that customers can recolor the key of a color zo
 
 ## Deleting
 
-Deleting needs an API key with **Change and delete** for that area. An assistant that signed in cannot delete.
+An assistant that signed in with **Read and change** can delete products that nothing uses, if your role may edit products. Everything else needs an API key with **Change and delete** for that area.
 
 - A deletion cannot be undone. Show the user the exact names and wait for their yes.
 - What is in use is skipped, with the reason. Offer to hide it instead. Palettes are the exception: they are deleted even when customers can see them.
-- These scopes are for the tools here. In the Konfiwear REST API, `write:patterns` and `write:designs` already allow deleting, so keep every key safe.
-- Colors cannot be deleted, only hidden. A default design is never deleted.
+- These scopes are for the tools here. In the Konfiwear REST API, `write:products`, `write:patterns` and `write:designs` already allow deleting, so keep every key safe.
+- A product, pattern or design counts as used when a quote, saved design or cart has it. The default product and default designs are never deleted.
+- A deleted product leaves the shop and the dashboard, and a Shopify listing that Konfiwear created is removed too. Links to WooCommerce and Wix end, but the products there stay. Its code can be used again.
+- Colors cannot be deleted, only hidden. Color zones and sizes are removed in the dashboard.
 - Text in artwork counts as using a font. If a file cannot be read, unused fonts are skipped too.
 - A hidden font is also left out of print files made from then on.
 
@@ -91,6 +105,6 @@ Deleting needs an API key with **Change and delete** for that area. An assistant
 
 Send `POST` requests to `https://konfiwear.com/api/mcp` over MCP Streamable HTTP, with the key in `x-api-key`. Send one JSON-RPC message per request, up to 512 KB, with `Content-Type: application/json` and `Accept: application/json, text/event-stream`.
 
-Check `isError` also when the status is 200. If a call is wrong, nothing is saved. After a failure on our side, part of it may be saved, so list the items before you try again.
+Check `isError` also when the status is 200. If a call is wrong, nothing is saved. A `save_products` call can save some products and report others as failed. After a failure on our side, part of it may be saved, so list the items before you try again.
 
 [Sample arguments](../examples/harbor.json) · [Troubleshooting](troubleshooting.md)

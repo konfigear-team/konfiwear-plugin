@@ -12,7 +12,7 @@ An admin or owner of the ChatGPT workspace adds the server. On Enterprise and Ed
 ## Good to know
 
 - ChatGPT cannot connect with a Konfiwear API key. Never paste a key into a chat.
-- ChatGPT cannot delete anything in Konfiwear. It can hide items.
+- The only thing ChatGPT can delete in Konfiwear is a [product that nothing uses](tools.md#deleting). It can hide other items.
 - The skills in this repository are packaged for Claude. In ChatGPT, use the [example prompts](../examples/README.md).
 - When Konfiwear gets new tools, an admin refreshes the tool list in the workspace settings of ChatGPT. For tools in a new area, connect again as well.
 

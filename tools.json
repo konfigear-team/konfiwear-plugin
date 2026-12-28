@@ -8,7 +8,8 @@
       "read:categories",
       "read:fonts",
       "read:patterns",
-      "read:designs"
+      "read:designs",
+      "read:products"
     ]
   },
   {
@@ -124,6 +125,22 @@
     ]
   },
   {
+    "name": "save_products",
+    "title": "Save products",
+    "kind": "write",
+    "scopes": [
+      "write:products"
+    ]
+  },
+  {
+    "name": "delete_products",
+    "title": "Delete products",
+    "kind": "write",
+    "scopes": [
+      "delete:products"
+    ]
+  },
+  {
     "name": "create_artwork_upload",
     "title": "Create artwork upload link",
     "kind": "read",
@@ -170,7 +187,16 @@
     "title": "List design zones",
     "kind": "read",
     "scopes": [
-      "read:designs"
+      "read:designs",
+      "read:colors"
+    ]
+  },
+  {
+    "name": "save_color_zones",
+    "title": "Save color zones",
+    "kind": "write",
+    "scopes": [
+      "write:colors"
     ]
   },
   {

@@ -2,9 +2,9 @@
 
 # Konfiwear for AI assistants
 
-Tell your assistant what your club or brand looks like, and it sets up your Konfiwear workspace: colors, palettes, categories, Google Fonts, patterns and designs. This repository has the Claude plugin, its skills and the guides for the 24 tools of the Konfiwear Model Context Protocol (MCP) server.
+Tell your assistant what your club or brand looks like, and it sets up your Konfiwear workspace: colors, palettes, color zones, categories, products with prices, Google Fonts, patterns and designs. This repository has the Claude plugin, its skills and the guides for the 27 tools of the Konfiwear Model Context Protocol (MCP) server.
 
-[Install](INSTALL.md) · [Try a club brief](examples/README.md) · [All 24 tools](docs/tools.md) · [Troubleshooting](docs/troubleshooting.md)
+[Install](INSTALL.md) · [Try a club brief](examples/README.md) · [All 27 tools](docs/tools.md) · [Troubleshooting](docs/troubleshooting.md)
 
 | Assistant | How it connects |
 | --- | --- |
@@ -43,14 +43,17 @@ Next, try a small change with a preview.
 | [Palette management](skills/palette-management/SKILL.md) | Build, reorder, hide or delete palettes |
 | [Category management](skills/category-management/SKILL.md) | Create, move, hide or clean up categories |
 | [Font management](skills/font-management/SKILL.md) | Find Google Fonts, change labels, clean up unused fonts |
+| [Product management](skills/product-management/SKILL.md) | Add products, set prices and sizes, find what is missing |
+| [Color zones](skills/color-zones/SKILL.md) | Name the parts of a garment customers can recolor, and their colors |
 | [Pattern management](skills/pattern-management/SKILL.md) | Add repeating SVG artwork and choose its products |
 | [Design management](skills/design-management/SKILL.md) | Add SVG designs that customers can recolor, with price and products |
 
 ## What an assistant can and cannot do
 
 - **It changes your live workspace.** Ask for a preview first when you are not sure. One request can lead to several saves.
-- **It hides rather than deletes.** With these tools, only an API key that you allow to delete can remove palettes, empty categories and unused fonts, patterns and designs. Colors are never deleted.
-- **It cannot change products or color zones yet**, upload font files, or change category images and sort order. Use the dashboard for these.
+- **It hides rather than deletes.** The one thing an assistant that signed in can delete is a product that nothing uses. With these tools, only an API key that you allow to delete can also remove palettes, empty categories and unused fonts, patterns and designs. Colors and color zones are never deleted.
+- **It can change prices that customers see.** The skills show you the old and the new prices first and wait for your yes.
+- **It cannot add product photos, 3D models, print zones or fabrics**, remove sizes, upload font files, or change category images and sort order. Use the dashboard for these.
 - **It cannot see quotes, orders or customers.**
 
 Never share API keys, upload links or customer data in a chat or an issue.

@@ -1,8 +1,8 @@
 {
   "name": "konfiwear",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "license": "Apache-2.0",
-  "description": "Set up a Konfiwear workspace with brand colors, palettes, categories, Google Fonts, patterns and designs.",
+  "description": "Set up a Konfiwear workspace with brand colors, palettes, color zones, categories, products with prices, Google Fonts, patterns and designs.",
   "author": { "name": "Konfiwear", "url": "https://konfiwear.com" },
   "homepage": "https://github.com/konfigear-team/konfiwear-plugin",
   "repository": "https://github.com/konfigear-team/konfiwear-plugin",

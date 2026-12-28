@@ -3,6 +3,7 @@
   {"name":"list_colors","arguments":{}},
   {"name":"list_palettes","arguments":{}},
   {"name":"list_categories","arguments":{}},
+  {"name":"list_products","arguments":{}},
   {"name":"list_fonts","arguments":{}},
   {"name":"list_patterns","arguments":{}},
   {"name":"search_google_fonts","arguments":{"query":"Bebas Neue"}},
@@ -16,6 +17,14 @@
   {"name":"save_categories","arguments":{"categories":[
     {"path":["Football","Home shirts"],"code":"FBHOME"},
     {"path":["Football","Away shirts"],"code":"FBAWAY"}
+  ]}},
+  {"name":"save_products","arguments":{"products":[
+    {"code":"harbor-home-shirt","name":"Harbor home shirt","categories":[["Football","Home shirts"]],
+     "priceTiers":[{"min":1,"max":9,"pricePerUnit":45},{"min":10,"max":null,"pricePerUnit":39}],
+     "sizes":["S","M","L","XL"],"enabled":false},
+    {"code":"harbor-away-shirt","name":"Harbor away shirt","categories":[["Football","Away shirts"]],
+     "priceTiers":[{"min":1,"max":9,"pricePerUnit":45},{"min":10,"max":null,"pricePerUnit":39}],
+     "sizes":["S","M","L","XL"],"enabled":false}
   ]}},
   {"name":"save_fonts","arguments":{"fonts":[{"family":"Bebas Neue","previewText":"HARBOR 24"}]}},
   {"name":"save_patterns","arguments":{"patterns":[{

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0
+
+- **Products can be added and changed**: name, description, categories, quantity prices, sizes and visibility. New products stay hidden until you show them.
+- Color zones can be added and changed, with their first color and the colors customers can choose.
+- **An assistant that signed in with Read and change can delete products** that no quote, saved design or cart uses. An API key can do it if you create it with **Change and delete** for products.
+- `get_workspace_setup` now lists the next steps until the shop can take a quote.
+- Added skills for products and color zones. All 27 tools are documented.
+
 ## 1.1.0
 
 - **Sign in instead of entering a key.** The Claude Code plugin now connects by signing in to Konfiwear. If you used version 1.0, enter `/mcp` once and sign in. [An API key](INSTALL.md#connect-with-an-api-key) still works for other assistants.
