@@ -7,7 +7,7 @@
     {
       "name": "konfiwear",
       "source": "./",
-      "description": "Connect Claude to one Konfiwear workspace and set up its colors, palettes, categories, fonts, patterns and designs."
+      "description": "Connect Claude to one Konfiwear workspace and set up its colors, palettes, color zones, categories, products, print zones, fabrics, brand logos, fonts, patterns, designs and shop settings."
     }
   ]
 }

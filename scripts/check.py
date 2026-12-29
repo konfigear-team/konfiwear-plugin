@@ -46,7 +46,9 @@ require(load(".mcp.json") == {"mcpServers": {"konfiwear": {
 # A copy of the list the Konfiwear server writes in its own tests.
 scopes = {tool["name"]: tool["scopes"] for tool in load("tools.json")}
 tools = set(scopes)
-# Every snake_case word in a doc or skill has to be the name of a tool.
+# Every snake_case word in a doc or skill has to be the name of a tool, or one
+# of these values that a tool takes.
+TOOL_VALUES = {"product_photo", "fabric_image", "opt_in"}
 ANY_TOOL = re.compile(r"\b[a-z]+(?:_[a-z]+)+\b")
 
 rows = re.findall(r"^\| `([a-z]+_[a-z_]+)` \| ([^|]+) \|", read("docs/tools.md"), re.M)
@@ -77,7 +79,7 @@ counts = set(re.findall(r"\b(\d+) tools\b", readme))
 require(counts == {str(len(tools))}, f"The README counts {counts} tools, not {len(tools)}")
 
 for p in [*ROOT.glob("*.md"), *ROOT.glob("docs/*.md"), *ROOT.glob("examples/*.md"), *skills]:
-    unknown = set(ANY_TOOL.findall(read(p))) - tools
+    unknown = set(ANY_TOOL.findall(read(p))) - tools - TOOL_VALUES
     require(not unknown, f"{p}: no such tool: {sorted(unknown)}")
     for link in re.findall(r"\]\(([^)]+)\)", read(p)):
         if link.startswith("https://"):
@@ -93,7 +95,7 @@ require((ROOT / "assets/konfiwear.svg").is_file(), "Missing logo")
 calls = load("examples/harbor.json")
 require({c["name"] for c in calls} <= tools, "The sample calls an unknown tool")
 require(calls[0]["name"] == calls[-1]["name"] == "get_workspace_setup", "Setup checks")
-colors, palettes, paths, fonts, queries, patterns = set(), {}, set(), set(), set(), set()
+colors, palettes, paths, fonts, queries, patterns, products = set(), {}, set(), set(), set(), set(), set()
 for call in calls:
     name, args = call["name"], call["arguments"]
     if name == "save_colors":
@@ -108,6 +110,15 @@ for call in calls:
             path = row["path"]
             require(1 <= len(path) <= 5, row)
             paths.update(tuple(path[:i]) for i in range(1, len(path) + 1))
+    elif name == "save_products":
+        for row in args["products"]:
+            require(re.fullmatch(r"[a-z0-9_-]{1,100}", row["code"]), row)
+            require(all(tuple(path) in paths for path in row["categories"]), "Save categories first")
+            tiers = row["priceTiers"]
+            require(all(a["max"] is not None and a["max"] < b["min"]
+                        for a, b in zip(tiers, tiers[1:])), "Price steps overlap")
+            require(row["enabled"] is False, "The sample products stay hidden")
+            products.add(row["code"])
     elif name == "search_google_fonts":
         queries.add(args["query"])
     elif name == "save_fonts":
@@ -119,7 +130,7 @@ for call in calls:
             require(ElementTree.fromstring(row["svg"]).get("viewBox"), "A tile needs a viewBox")
             require(row["enabled"] is False, "The sample pattern stays hidden")
             patterns.add(row["name"])
-require(list(map(len, [colors, palettes, paths, fonts, patterns])) == [3, 2, 3, 1, 1],
+require(list(map(len, [colors, palettes, paths, products, fonts, patterns])) == [3, 2, 3, 2, 1, 1],
         "Sample counts")
 require(palettes["Home"] == ["#102B46", "#17B6AE", "#F7F5EF"], "Home order")
 require(palettes["Away"] == ["#F7F5EF", "#102B46"], "Away order")

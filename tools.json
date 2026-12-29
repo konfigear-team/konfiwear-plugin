@@ -8,7 +8,11 @@
       "read:categories",
       "read:fonts",
       "read:patterns",
-      "read:designs"
+      "read:designs",
+      "read:products",
+      "read:graphics",
+      "read:fabrics",
+      "read:storefront"
     ]
   },
   {
@@ -124,21 +128,101 @@
     ]
   },
   {
+    "name": "save_products",
+    "title": "Save products",
+    "kind": "write",
+    "scopes": [
+      "write:products"
+    ]
+  },
+  {
+    "name": "delete_products",
+    "title": "Delete products",
+    "kind": "write",
+    "scopes": [
+      "delete:products"
+    ]
+  },
+  {
+    "name": "list_print_zones",
+    "title": "List print zones",
+    "kind": "read",
+    "scopes": [
+      "read:graphics"
+    ]
+  },
+  {
+    "name": "save_print_zones",
+    "title": "Save print zones",
+    "kind": "write",
+    "scopes": [
+      "write:graphics"
+    ]
+  },
+  {
+    "name": "copy_print_zones",
+    "title": "Copy print zones",
+    "kind": "write",
+    "scopes": [
+      "write:graphics",
+      "write:products"
+    ],
+    "requiresAll": true
+  },
+  {
+    "name": "list_fabrics",
+    "title": "List fabrics",
+    "kind": "read",
+    "scopes": [
+      "read:fabrics"
+    ]
+  },
+  {
+    "name": "save_fabrics",
+    "title": "Save fabrics",
+    "kind": "write",
+    "scopes": [
+      "write:fabrics"
+    ]
+  },
+  {
+    "name": "list_brand_logos",
+    "title": "List brand logos",
+    "kind": "read",
+    "scopes": [
+      "read:graphics"
+    ]
+  },
+  {
+    "name": "save_brand_logos",
+    "title": "Save brand logos",
+    "kind": "write",
+    "scopes": [
+      "write:graphics"
+    ]
+  },
+  {
     "name": "create_artwork_upload",
-    "title": "Create artwork upload link",
+    "title": "Create upload link",
     "kind": "read",
     "scopes": [
       "write:patterns",
-      "write:designs"
+      "write:designs",
+      "write:products",
+      "write:fabrics",
+      "write:graphics"
     ]
   },
   {
     "name": "list_artwork_uploads",
-    "title": "List uploaded artwork",
+    "title": "List uploaded files",
     "kind": "read",
     "scopes": [
       "write:patterns",
-      "write:designs"
+      "write:designs",
+      "write:products",
+      "write:fabrics",
+      "write:graphics"
     ]
   },
   {
@@ -170,7 +254,16 @@
     "title": "List design zones",
     "kind": "read",
     "scopes": [
-      "read:designs"
+      "read:designs",
+      "read:colors"
+    ]
+  },
+  {
+    "name": "save_color_zones",
+    "title": "Save color zones",
+    "kind": "write",
+    "scopes": [
+      "write:colors"
     ]
   },
   {
@@ -195,6 +288,22 @@
     "kind": "write",
     "scopes": [
       "delete:designs"
+    ]
+  },
+  {
+    "name": "get_storefront_settings",
+    "title": "Get shop settings",
+    "kind": "read",
+    "scopes": [
+      "read:storefront"
+    ]
+  },
+  {
+    "name": "update_storefront_settings",
+    "title": "Change shop settings",
+    "kind": "write",
+    "scopes": [
+      "write:storefront"
     ]
   }
 ]
